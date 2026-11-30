@@ -63,6 +63,7 @@ book:
     - part: "Personal Viz Journey"
       chapters:
       - pvj/pvj-01.qmd
+      - pvj/pvj-02.qmd
 
     - part: "TidyTuesday"
       chapters:

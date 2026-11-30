@@ -203,7 +203,7 @@ plot1
 
 ```
 
-## Version 2 visualization
+## Version 2 visualization (1st round of peer review)
 
 ```{r}
 leaders <- heatmap %>%
@@ -344,7 +344,7 @@ ggsave(
 )
 ```
 
-## Version 3 visualization (final)
+## Version 3 visualization (2nd round of peer review)
 
 ```{r}
 #| fig-width: 14
@@ -456,7 +456,3 @@ plot3 <- ggplot(heatmap, aes(month_id, artist)) +
 
 plot3
 ```
-
-
-```
-
