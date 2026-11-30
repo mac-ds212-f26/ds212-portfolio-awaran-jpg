@@ -343,6 +343,11 @@ cookieconsent.run({
   <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pvj/pvj-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey — Final Revision</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -711,8 +716,8 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a><span class="fu">str_view</span>(string1, <span class="at">html =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="str_view html-widget html-fill-item" id="htmlwidget-90ad7d31b0b8eaa7137f" style="width:960px;height:100%;"></div>
-<script type="application/json" data-for="htmlwidget-90ad7d31b0b8eaa7137f">{"x":{"html":"<ul>\n  <li><pre>Record temp:<span class='special'>\t<\/span>102<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
+<div class="str_view html-widget html-fill-item" id="htmlwidget-322453e0a23f74456938" style="width:960px;height:100%;"></div>
+<script type="application/json" data-for="htmlwidget-322453e0a23f74456938">{"x":{"html":"<ul>\n  <li><pre>Record temp:<span class='special'>\t<\/span>102<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section><section id="combine" class="level3"><h3 class="anchored" data-anchor-id="combine">Combine</h3>
@@ -889,32 +894,32 @@ cookieconsent.run({
 <span id="cb60-2"><a href="#cb60-2"></a><span class="fu">data</span>(fruit)</span>
 <span id="cb60-3"><a href="#cb60-3"></a><span class="fu">sample</span>(fruit, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "lime"        "pineapple"   "huckleberry" "apple"       "ugli fruit" 
- [6] "quince"      "olive"       "bilberry"    "mango"       "raisin"     </code></pre>
+<pre><code> [1] "fig"         "kumquat"     "pamelo"      "cantaloupe"  "quince"     
+ [6] "cherry"      "mandarine"   "salal berry" "coconut"     "boysenberry"</code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1"></a><span class="fu">data</span>(words)</span>
 <span id="cb62-2"><a href="#cb62-2"></a><span class="fu">sample</span>(words, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "front"   "flat"    "whether" "cup"     "be"      "fund"    "private"
- [8] "here"    "last"    "discuss"</code></pre>
+<pre><code> [1] "control"   "away"      "programme" "cup"       "watch"     "east"     
+ [7] "hour"      "son"       "doubt"     "measure"  </code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1"></a><span class="fu">data</span>(sentences)</span>
 <span id="cb64-2"><a href="#cb64-2"></a><span class="fu">sample</span>(sentences, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "He used the lathe to make brass objects."         
- [2] "His shirt was clean but one button was gone."     
- [3] "Bathe and relax in the cool green grass."         
- [4] "The play seems dull and quite stupid."            
- [5] "The slush lay deep along the street."             
- [6] "The wreck occurred by the bank on Main Street."   
- [7] "Fly by night and you waste little time."          
- [8] "The girl at the booth sold fifty bonds."          
- [9] "The blind man counted his old coins."             
-[10] "He wrote his name boldly at the top of the sheet."</code></pre>
+<pre><code> [1] "The salt breeze came across from the sea."       
+ [2] "After the dance, they went straight home."       
+ [3] "The pencils have all been used."                 
+ [4] "She sewed the torn coat quite neatly."           
+ [5] "The sand drifts over the sills of the old house."
+ [6] "A big wet stain was on the round carpet."        
+ [7] "Either mud or dust are found at all times."      
+ [8] "It's a dense crowd in two distinct ways."        
+ [9] "He takes the oath of office each March."         
+[10] "Time brings us many changes."                    </code></pre>
 </div>
 </div>
 <p>We can use <code>str_view()</code> with the <code>pattern</code> argument to see what parts of a string match the regex supplied in the <code>pattern</code> argument. (Matches are enclosed in <code>&lt;&gt;</code>.)</p>
@@ -1117,7 +1122,7 @@ cookieconsent.run({
   ..   letterId = col_double(),
   ..   question_only = col_character()
   .. )
- - attr(*, "problems")=&lt;pointer: 0x7bcd78620&gt; </code></pre>
+ - attr(*, "problems")=&lt;pointer: 0xb20db5790&gt; </code></pre>
 </div>
 </div>
 <p>Take a couple minutes to scroll through the <a href="https://pudding.cool/2018/11/dearabby/">30 Years of American Anxieties</a> article to get ideas for themes that you might want to search for using regular expressions.</p>

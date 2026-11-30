@@ -341,6 +341,11 @@ cookieconsent.run({
   <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pvj/pvj-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey — Final Revision</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -726,56 +731,62 @@ cookieconsent.run({
 <span id="cb6-9"><a href="#cb6-9"></a>    <span class="at">data =</span> language_map,</span>
 <span id="cb6-10"><a href="#cb6-10"></a>    <span class="fu">aes</span>(<span class="at">color =</span> distinction),</span>
 <span id="cb6-11"><a href="#cb6-11"></a>    <span class="at">size =</span> <span class="fl">0.9</span>,</span>
-<span id="cb6-12"><a href="#cb6-12"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span></span>
+<span id="cb6-12"><a href="#cb6-12"></a>    <span class="at">alpha =</span> <span class="fl">0.55</span></span>
 <span id="cb6-13"><a href="#cb6-13"></a>  ) <span class="sc">+</span></span>
 <span id="cb6-14"><a href="#cb6-14"></a>  <span class="fu">scale_color_manual</span>(</span>
 <span id="cb6-15"><a href="#cb6-15"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
 <span id="cb6-16"><a href="#cb6-16"></a>      <span class="st">"Distinction present"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>,</span>
 <span id="cb6-17"><a href="#cb6-17"></a>      <span class="st">"No distinction"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span></span>
 <span id="cb6-18"><a href="#cb6-18"></a>    ),</span>
-<span id="cb6-19"><a href="#cb6-19"></a>    <span class="at">name =</span> <span class="cn">NULL</span></span>
-<span id="cb6-20"><a href="#cb6-20"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-21"><a href="#cb6-21"></a>  <span class="fu">coord_sf</span>(</span>
-<span id="cb6-22"><a href="#cb6-22"></a>    <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">8857</span>),</span>
-<span id="cb6-23"><a href="#cb6-23"></a>    <span class="at">datum =</span> <span class="cn">NA</span>,</span>
-<span id="cb6-24"><a href="#cb6-24"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-19"><a href="#cb6-19"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Distinction present"</span>, <span class="st">"No distinction"</span>),</span>
+<span id="cb6-20"><a href="#cb6-20"></a>    <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb6-21"><a href="#cb6-21"></a>      <span class="st">"Explicitly marks 'we including you'"</span>,</span>
+<span id="cb6-22"><a href="#cb6-22"></a>      <span class="st">"No grammatical distinction recorded"</span></span>
+<span id="cb6-23"><a href="#cb6-23"></a>    ),</span>
+<span id="cb6-24"><a href="#cb6-24"></a>    <span class="at">name =</span> <span class="cn">NULL</span></span>
 <span id="cb6-25"><a href="#cb6-25"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-26"><a href="#cb6-26"></a>  <span class="fu">guides</span>(</span>
-<span id="cb6-27"><a href="#cb6-27"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(</span>
-<span id="cb6-28"><a href="#cb6-28"></a>      <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
-<span id="cb6-29"><a href="#cb6-29"></a>    )</span>
+<span id="cb6-26"><a href="#cb6-26"></a>  <span class="fu">coord_sf</span>(</span>
+<span id="cb6-27"><a href="#cb6-27"></a>    <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">8857</span>),</span>
+<span id="cb6-28"><a href="#cb6-28"></a>    <span class="at">datum =</span> <span class="cn">NA</span>,</span>
+<span id="cb6-29"><a href="#cb6-29"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
 <span id="cb6-30"><a href="#cb6-30"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-31"><a href="#cb6-31"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-32"><a href="#cb6-32"></a>    <span class="at">title =</span> <span class="st">"Inclusive/exclusive marking is common in Papunesia and Australia"</span>,</span>
-<span id="cb6-33"><a href="#cb6-33"></a>    <span class="at">subtitle =</span> <span class="st">"Geographic distribution of languages with marking classifications"</span>,</span>
-<span id="cb6-34"><a href="#cb6-34"></a>    <span class="at">caption =</span> <span class="fu">paste</span>(</span>
-<span id="cb6-35"><a href="#cb6-35"></a>      <span class="st">"Source: Grambank via TidyTuesday (11/3/2026). By: Arun Waran."</span>,</span>
-<span id="cb6-36"><a href="#cb6-36"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
-<span id="cb6-37"><a href="#cb6-37"></a>    )</span>
-<span id="cb6-38"><a href="#cb6-38"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-39"><a href="#cb6-39"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb6-40"><a href="#cb6-40"></a>  <span class="fu">theme</span>(</span>
-<span id="cb6-41"><a href="#cb6-41"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
-<span id="cb6-42"><a href="#cb6-42"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"gray35"</span>),</span>
-<span id="cb6-43"><a href="#cb6-43"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
-<span id="cb6-44"><a href="#cb6-44"></a>    <span class="at">plot.caption.position =</span> <span class="st">"plot"</span>,</span>
-<span id="cb6-45"><a href="#cb6-45"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(</span>
-<span id="cb6-46"><a href="#cb6-46"></a>      <span class="at">size =</span> <span class="dv">8</span>,</span>
-<span id="cb6-47"><a href="#cb6-47"></a>      <span class="at">color =</span> <span class="st">"gray50"</span>,</span>
-<span id="cb6-48"><a href="#cb6-48"></a>      <span class="at">hjust =</span> <span class="dv">0</span>,</span>
-<span id="cb6-49"><a href="#cb6-49"></a>      <span class="at">lineheight =</span> <span class="fl">1.1</span>,</span>
-<span id="cb6-50"><a href="#cb6-50"></a>      <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">12</span>)</span>
-<span id="cb6-51"><a href="#cb6-51"></a>    ),</span>
-<span id="cb6-52"><a href="#cb6-52"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb6-53"><a href="#cb6-53"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
-<span id="cb6-54"><a href="#cb6-54"></a>    <span class="at">legend.key =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb6-55"><a href="#cb6-55"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb6-56"><a href="#cb6-56"></a>  )</span>
-<span id="cb6-57"><a href="#cb6-57"></a></span>
-<span id="cb6-58"><a href="#cb6-58"></a>plot3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-31"><a href="#cb6-31"></a>  <span class="fu">guides</span>(</span>
+<span id="cb6-32"><a href="#cb6-32"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(</span>
+<span id="cb6-33"><a href="#cb6-33"></a>      <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb6-34"><a href="#cb6-34"></a>    )</span>
+<span id="cb6-35"><a href="#cb6-35"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-36"><a href="#cb6-36"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-37"><a href="#cb6-37"></a>    <span class="at">title =</span> <span class="st">"Where languages distinguish 'we including you' from 'we excluding you'"</span>,</span>
+<span id="cb6-38"><a href="#cb6-38"></a>    <span class="at">subtitle =</span> <span class="st">"Most common in Papunesia (the Philippines, New Guinea and other Pacific islands) and Australia"</span>,</span>
+<span id="cb6-39"><a href="#cb6-39"></a>    <span class="at">caption =</span> <span class="fu">paste</span>(</span>
+<span id="cb6-40"><a href="#cb6-40"></a>      <span class="st">"Data: Grambank v1.0.3 (Skirgård et al., 2023), feature GB028 from TidyTuesday (11/3/2026)."</span>,</span>
+<span id="cb6-41"><a href="#cb6-41"></a>      <span class="st">"2,355 language locations. By: Arun Waran."</span>,</span>
+<span id="cb6-42"><a href="#cb6-42"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
+<span id="cb6-43"><a href="#cb6-43"></a>    )</span>
+<span id="cb6-44"><a href="#cb6-44"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-45"><a href="#cb6-45"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb6-46"><a href="#cb6-46"></a>  <span class="fu">theme</span>(</span>
+<span id="cb6-47"><a href="#cb6-47"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
+<span id="cb6-48"><a href="#cb6-48"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"gray35"</span>),</span>
+<span id="cb6-49"><a href="#cb6-49"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb6-50"><a href="#cb6-50"></a>    <span class="at">plot.caption.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb6-51"><a href="#cb6-51"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(</span>
+<span id="cb6-52"><a href="#cb6-52"></a>      <span class="at">size =</span> <span class="dv">8</span>,</span>
+<span id="cb6-53"><a href="#cb6-53"></a>      <span class="at">color =</span> <span class="st">"gray50"</span>,</span>
+<span id="cb6-54"><a href="#cb6-54"></a>      <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb6-55"><a href="#cb6-55"></a>      <span class="at">lineheight =</span> <span class="fl">1.1</span>,</span>
+<span id="cb6-56"><a href="#cb6-56"></a>      <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">12</span>)</span>
+<span id="cb6-57"><a href="#cb6-57"></a>    ),</span>
+<span id="cb6-58"><a href="#cb6-58"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb6-59"><a href="#cb6-59"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb6-60"><a href="#cb6-60"></a>    <span class="at">legend.key =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb6-61"><a href="#cb6-61"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb6-62"><a href="#cb6-62"></a>  )</span>
+<span id="cb6-63"><a href="#cb6-63"></a></span>
+<span id="cb6-64"><a href="#cb6-64"></a>plot3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="hw07-tt_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="World map showing 2,355 language locations. Blue points indicate languages with inclusive/exclusive marking, and orange points indicate languages without it. The distinction is particularly common in Papunesia and Australia." width="1056"></p>
+<figure class="figure"><p><img src="hw07-tt_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="World map of 2,355 languages. Blue points represent languages that grammatically mark 'we including you', while orange points represent languages without this distinction. Blue points are particularly common across the Philippines, New Guinea, Pacific islands, and Australia." width="1056"></p>
 </figure>
 </div>
 </div>
@@ -1469,7 +1480,7 @@ cookieconsent.run({
 <span id="cb7-201"><a href="#cb7-201"></a><span class="in">```{r}</span></span>
 <span id="cb7-202"><a href="#cb7-202"></a><span class="co">#| fig-width: 11</span></span>
 <span id="cb7-203"><a href="#cb7-203"></a><span class="co">#| fig-height: 6.5</span></span>
-<span id="cb7-204"><a href="#cb7-204"></a><span class="co">#| fig-alt: "World map showing 2,355 language locations. Blue points indicate languages with inclusive/exclusive marking, and orange points indicate languages without it. The distinction is particularly common in Papunesia and Australia."</span></span>
+<span id="cb7-204"><a href="#cb7-204"></a><span class="co">#| fig-alt: "World map of 2,355 languages. Blue points represent languages that grammatically mark 'we including you', while orange points represent languages without this distinction. Blue points are particularly common across the Philippines, New Guinea, Pacific islands, and Australia."</span></span>
 <span id="cb7-205"><a href="#cb7-205"></a></span>
 <span id="cb7-206"><a href="#cb7-206"></a>plot3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb7-207"><a href="#cb7-207"></a>  <span class="fu">geom_sf</span>(</span>
@@ -1482,65 +1493,71 @@ cookieconsent.run({
 <span id="cb7-214"><a href="#cb7-214"></a>    <span class="at">data =</span> language_map,</span>
 <span id="cb7-215"><a href="#cb7-215"></a>    <span class="fu">aes</span>(<span class="at">color =</span> distinction),</span>
 <span id="cb7-216"><a href="#cb7-216"></a>    <span class="at">size =</span> <span class="fl">0.9</span>,</span>
-<span id="cb7-217"><a href="#cb7-217"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span></span>
+<span id="cb7-217"><a href="#cb7-217"></a>    <span class="at">alpha =</span> <span class="fl">0.55</span></span>
 <span id="cb7-218"><a href="#cb7-218"></a>  ) <span class="sc">+</span></span>
 <span id="cb7-219"><a href="#cb7-219"></a>  <span class="fu">scale_color_manual</span>(</span>
 <span id="cb7-220"><a href="#cb7-220"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
 <span id="cb7-221"><a href="#cb7-221"></a>      <span class="st">"Distinction present"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>,</span>
 <span id="cb7-222"><a href="#cb7-222"></a>      <span class="st">"No distinction"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span></span>
 <span id="cb7-223"><a href="#cb7-223"></a>    ),</span>
-<span id="cb7-224"><a href="#cb7-224"></a>    <span class="at">name =</span> <span class="cn">NULL</span></span>
-<span id="cb7-225"><a href="#cb7-225"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-226"><a href="#cb7-226"></a>  <span class="fu">coord_sf</span>(</span>
-<span id="cb7-227"><a href="#cb7-227"></a>    <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">8857</span>),</span>
-<span id="cb7-228"><a href="#cb7-228"></a>    <span class="at">datum =</span> <span class="cn">NA</span>,</span>
-<span id="cb7-229"><a href="#cb7-229"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-224"><a href="#cb7-224"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Distinction present"</span>, <span class="st">"No distinction"</span>),</span>
+<span id="cb7-225"><a href="#cb7-225"></a>    <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb7-226"><a href="#cb7-226"></a>      <span class="st">"Explicitly marks 'we including you'"</span>,</span>
+<span id="cb7-227"><a href="#cb7-227"></a>      <span class="st">"No grammatical distinction recorded"</span></span>
+<span id="cb7-228"><a href="#cb7-228"></a>    ),</span>
+<span id="cb7-229"><a href="#cb7-229"></a>    <span class="at">name =</span> <span class="cn">NULL</span></span>
 <span id="cb7-230"><a href="#cb7-230"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-231"><a href="#cb7-231"></a>  <span class="fu">guides</span>(</span>
-<span id="cb7-232"><a href="#cb7-232"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(</span>
-<span id="cb7-233"><a href="#cb7-233"></a>      <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
-<span id="cb7-234"><a href="#cb7-234"></a>    )</span>
+<span id="cb7-231"><a href="#cb7-231"></a>  <span class="fu">coord_sf</span>(</span>
+<span id="cb7-232"><a href="#cb7-232"></a>    <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">8857</span>),</span>
+<span id="cb7-233"><a href="#cb7-233"></a>    <span class="at">datum =</span> <span class="cn">NA</span>,</span>
+<span id="cb7-234"><a href="#cb7-234"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
 <span id="cb7-235"><a href="#cb7-235"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-236"><a href="#cb7-236"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-237"><a href="#cb7-237"></a>    <span class="at">title =</span> <span class="st">"Inclusive/exclusive marking is common in Papunesia and Australia"</span>,</span>
-<span id="cb7-238"><a href="#cb7-238"></a>    <span class="at">subtitle =</span> <span class="st">"Geographic distribution of languages with marking classifications"</span>,</span>
-<span id="cb7-239"><a href="#cb7-239"></a>    <span class="at">caption =</span> <span class="fu">paste</span>(</span>
-<span id="cb7-240"><a href="#cb7-240"></a>      <span class="st">"Source: Grambank via TidyTuesday (11/3/2026). By: Arun Waran."</span>,</span>
-<span id="cb7-241"><a href="#cb7-241"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
-<span id="cb7-242"><a href="#cb7-242"></a>    )</span>
-<span id="cb7-243"><a href="#cb7-243"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-244"><a href="#cb7-244"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb7-245"><a href="#cb7-245"></a>  <span class="fu">theme</span>(</span>
-<span id="cb7-246"><a href="#cb7-246"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
-<span id="cb7-247"><a href="#cb7-247"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"gray35"</span>),</span>
-<span id="cb7-248"><a href="#cb7-248"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
-<span id="cb7-249"><a href="#cb7-249"></a>    <span class="at">plot.caption.position =</span> <span class="st">"plot"</span>,</span>
-<span id="cb7-250"><a href="#cb7-250"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(</span>
-<span id="cb7-251"><a href="#cb7-251"></a>      <span class="at">size =</span> <span class="dv">8</span>,</span>
-<span id="cb7-252"><a href="#cb7-252"></a>      <span class="at">color =</span> <span class="st">"gray50"</span>,</span>
-<span id="cb7-253"><a href="#cb7-253"></a>      <span class="at">hjust =</span> <span class="dv">0</span>,</span>
-<span id="cb7-254"><a href="#cb7-254"></a>      <span class="at">lineheight =</span> <span class="fl">1.1</span>,</span>
-<span id="cb7-255"><a href="#cb7-255"></a>      <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">12</span>)</span>
-<span id="cb7-256"><a href="#cb7-256"></a>    ),</span>
-<span id="cb7-257"><a href="#cb7-257"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb7-258"><a href="#cb7-258"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
-<span id="cb7-259"><a href="#cb7-259"></a>    <span class="at">legend.key =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb7-260"><a href="#cb7-260"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb7-261"><a href="#cb7-261"></a>  )</span>
-<span id="cb7-262"><a href="#cb7-262"></a></span>
-<span id="cb7-263"><a href="#cb7-263"></a>plot3</span>
-<span id="cb7-264"><a href="#cb7-264"></a></span>
-<span id="cb7-265"><a href="#cb7-265"></a><span class="in">```</span></span>
-<span id="cb7-266"><a href="#cb7-266"></a></span>
-<span id="cb7-267"><a href="#cb7-267"></a>Via the map, we see that languages with inclusive/exclusive marking are especially common in Papunesia (which includes the Philippines and New Guinea), as well as Australia. Many languages in Africa and Eurasia do not have the distinction, and the Americas show a more mixed distribution.</span>
+<span id="cb7-236"><a href="#cb7-236"></a>  <span class="fu">guides</span>(</span>
+<span id="cb7-237"><a href="#cb7-237"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(</span>
+<span id="cb7-238"><a href="#cb7-238"></a>      <span class="at">override.aes =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb7-239"><a href="#cb7-239"></a>    )</span>
+<span id="cb7-240"><a href="#cb7-240"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-241"><a href="#cb7-241"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-242"><a href="#cb7-242"></a>    <span class="at">title =</span> <span class="st">"Where languages distinguish 'we including you' from 'we excluding you'"</span>,</span>
+<span id="cb7-243"><a href="#cb7-243"></a>    <span class="at">subtitle =</span> <span class="st">"Most common in Papunesia (the Philippines, New Guinea and other Pacific islands) and Australia"</span>,</span>
+<span id="cb7-244"><a href="#cb7-244"></a>    <span class="at">caption =</span> <span class="fu">paste</span>(</span>
+<span id="cb7-245"><a href="#cb7-245"></a>      <span class="st">"Data: Grambank v1.0.3 (Skirgård et al., 2023), feature GB028 from TidyTuesday (11/3/2026)."</span>,</span>
+<span id="cb7-246"><a href="#cb7-246"></a>      <span class="st">"2,355 language locations. By: Arun Waran."</span>,</span>
+<span id="cb7-247"><a href="#cb7-247"></a>      <span class="at">sep =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span></span>
+<span id="cb7-248"><a href="#cb7-248"></a>    )</span>
+<span id="cb7-249"><a href="#cb7-249"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-250"><a href="#cb7-250"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb7-251"><a href="#cb7-251"></a>  <span class="fu">theme</span>(</span>
+<span id="cb7-252"><a href="#cb7-252"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">16</span>),</span>
+<span id="cb7-253"><a href="#cb7-253"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"gray35"</span>),</span>
+<span id="cb7-254"><a href="#cb7-254"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb7-255"><a href="#cb7-255"></a>    <span class="at">plot.caption.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb7-256"><a href="#cb7-256"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(</span>
+<span id="cb7-257"><a href="#cb7-257"></a>      <span class="at">size =</span> <span class="dv">8</span>,</span>
+<span id="cb7-258"><a href="#cb7-258"></a>      <span class="at">color =</span> <span class="st">"gray50"</span>,</span>
+<span id="cb7-259"><a href="#cb7-259"></a>      <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb7-260"><a href="#cb7-260"></a>      <span class="at">lineheight =</span> <span class="fl">1.1</span>,</span>
+<span id="cb7-261"><a href="#cb7-261"></a>      <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">12</span>)</span>
+<span id="cb7-262"><a href="#cb7-262"></a>    ),</span>
+<span id="cb7-263"><a href="#cb7-263"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb7-264"><a href="#cb7-264"></a>    <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb7-265"><a href="#cb7-265"></a>    <span class="at">legend.key =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb7-266"><a href="#cb7-266"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb7-267"><a href="#cb7-267"></a>  )</span>
 <span id="cb7-268"><a href="#cb7-268"></a></span>
-<span id="cb7-269"><a href="#cb7-269"></a><span class="fu">### Final takeaways</span></span>
+<span id="cb7-269"><a href="#cb7-269"></a>plot3</span>
 <span id="cb7-270"><a href="#cb7-270"></a></span>
-<span id="cb7-271"><a href="#cb7-271"></a> <span class="at">&gt; Inclusive/exclusive marking varies considerably across regions. It is in 78.5% of the documented languages in Papunesia and 74.5% in Australia, but only 28.5% in Africa.</span></span>
-<span id="cb7-272"><a href="#cb7-272"></a> </span>
-<span id="cb7-273"><a href="#cb7-273"></a> <span class="at">&gt; Language families also differ substantially. 93.9% of Austronesian languages have the distinction, compared with only 9.1% of Indo-European languages.</span></span>
-<span id="cb7-274"><a href="#cb7-274"></a> </span>
-<span id="cb7-275"><a href="#cb7-275"></a><span class="at">&gt; The geographic distribution shows considerable variation within regions. Both categories appear throughout the world, but especially in the Americas.</span></span>
+<span id="cb7-271"><a href="#cb7-271"></a><span class="in">```</span></span>
+<span id="cb7-272"><a href="#cb7-272"></a></span>
+<span id="cb7-273"><a href="#cb7-273"></a>Via the map, we see that languages with inclusive/exclusive marking are especially common in Papunesia (which includes the Philippines and New Guinea), as well as Australia. Many languages in Africa and Eurasia do not have the distinction, and the Americas show a more mixed distribution.</span>
+<span id="cb7-274"><a href="#cb7-274"></a></span>
+<span id="cb7-275"><a href="#cb7-275"></a><span class="fu">### Final takeaways</span></span>
+<span id="cb7-276"><a href="#cb7-276"></a></span>
+<span id="cb7-277"><a href="#cb7-277"></a> <span class="at">&gt; Inclusive/exclusive marking varies considerably across regions. It is in 78.5% of the documented languages in Papunesia and 74.5% in Australia, but only 28.5% in Africa.</span></span>
+<span id="cb7-278"><a href="#cb7-278"></a> </span>
+<span id="cb7-279"><a href="#cb7-279"></a> <span class="at">&gt; Language families also differ substantially. 93.9% of Austronesian languages have the distinction, compared with only 9.1% of Indo-European languages.</span></span>
+<span id="cb7-280"><a href="#cb7-280"></a> </span>
+<span id="cb7-281"><a href="#cb7-281"></a><span class="at">&gt; The geographic distribution shows considerable variation within regions. Both categories appear throughout the world, but especially in the Americas.</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
