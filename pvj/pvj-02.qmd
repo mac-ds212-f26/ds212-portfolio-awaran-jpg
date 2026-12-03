@@ -1,0 +1,223 @@
+---
+title: "Personal Visualization Journey — Final Revision"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+## Setup data and import
+
+```{r}
+library(tidyverse)
+library(lubridate)
+
+scrobbles <- read_csv(
+  "scrobbles-ramenez-le-1793670467.csv",
+  show_col_types = FALSE
+) %>%
+  mutate(
+    listened_at = with_tz(as_datetime(uts), "America/Chicago"),
+    month = floor_date(
+      as.Date(listened_at, tz = "America/Chicago"),
+      "month"
+    )
+  )
+
+```
+
+## Prepare the monthly listening data
+
+```{r}
+# Complete months with recorded listening
+months <- seq.Date(
+  as.Date("2025-09-01"),
+  as.Date("2026-10-01"),
+  by = "month"
+)
+
+months <- months[months != as.Date("2026-08-01")]
+
+listening <- scrobbles %>%
+  filter(month %in% months)
+
+# Twelve most-played artists across the period
+top_artists <- listening %>%
+  count(artist, sort = TRUE) %>%
+  slice_head(n = 12) %>%
+  pull(artist)
+
+# Monthly plays by the selected twelve artists
+top12_monthly <- listening %>%
+  filter(artist %in% top_artists) %>%
+  count(month, name = "top12_plays")
+
+# Calculate each artist's share within the top twelve
+heatmap <- crossing(month = months, artist = top_artists) %>%
+  left_join(
+    listening %>%
+      count(month, artist, name = "artist_plays"),
+    by = c("month", "artist")
+  ) %>%
+  left_join(top12_monthly, by = "month") %>%
+  mutate(
+    artist_plays = replace_na(artist_plays, 0L),
+    share = artist_plays / top12_plays,
+
+    share_band = cut(
+      share,
+      breaks = c(0, 0.05, 0.10, 0.15, 0.20, Inf),
+      labels = c(
+        "0–<5%", "5–<10%", "10–<15%",
+        "15–<20%", "20%+"
+      ),
+      right = FALSE
+    ),
+
+    artist = factor(artist, levels = rev(top_artists)),
+    month_id = factor(
+      format(month, "%Y-%m"),
+      levels = format(months, "%Y-%m")
+    )
+  )
+
+# Month labels
+month_labels <- if_else(
+  month(months) == 1 |
+    months %in% as.Date(c("2025-09-01", "2026-09-01")),
+  format(months, "%b\n%Y"),
+  format(months, "%b")
+)
+
+```
+
+## Identify the monthly leaders
+
+```{r}
+leaders <- heatmap %>%
+  group_by(month) %>%
+  slice_max(artist_plays, n = 1, with_ties = FALSE) %>%
+  ungroup()
+
+highest <- leaders %>%
+  slice_max(share, n = 1)
+
+lowest <- leaders %>%
+  slice_min(share, n = 1)
+
+```
+
+
+
+```{r}
+#| fig-width: 14
+#| fig-height: 9
+#| fig-alt: "Heatmap showing monthly listening shares among the twelve most-played artists from September 2025 to October 2026. Five teal shades show percentage ranges. Small circular markers identify each month's leading artist. The highest and lowest leading shares are 24.0% and 12.6%. August 2026 has no records."
+
+paper <- "#FBFAF6"
+ink <- "#18323D"
+
+plot_final <- ggplot(
+  heatmap, aes(x = as.numeric(month_id), y = artist)
+) +
+  geom_tile(
+    aes(fill = share_band),
+    width = 0.94, height = 0.90
+  ) +
+
+  # Mark each month's most-played artist
+  geom_point(
+    data = leaders,
+    shape = 21, size = 2.7,
+    fill = paper, color = ink, stroke = 0.8,
+    position = position_nudge(x = 0.31, y = 0.28)
+  ) +
+
+  # Highest and lowest monthly leader shares
+  geom_text(
+    data = highest,
+    aes(label = scales::percent(share, accuracy = 0.1)),
+    color = "white", fontface = "bold", size = 3
+  ) +
+  geom_text(
+    data = lowest,
+    aes(label = scales::percent(share, accuracy = 0.1)),
+    color = ink, fontface = "bold", size = 3
+  ) +
+
+  coord_fixed(ratio = 0.6) +
+
+  # Five categories of monthly listening share
+  scale_fill_manual(
+    values = c(
+      "#EFF4EF", "#C9DDDA", "#8DB9BA",
+      "#3F8692", "#0B4659"
+    ),
+    drop = FALSE,
+    name = "Share within top 12"
+  ) +
+  scale_x_continuous(
+    breaks = seq_along(months),
+    labels = month_labels,
+    limits = c(0.5, length(months) + 0.5),
+    expand = expansion(mult = 0)
+  ) +
+  guides(
+    fill = guide_legend(
+      nrow = 1,
+      title.position = "top"
+    )
+  ) +
+
+  labs(
+    title = "History of most-listened artists",
+    subtitle = "Across 13 recorded months, no artist accounted for a quarter of plays.",
+    x = NULL, y = NULL,
+    caption = paste(
+      "The 12 most-played artists overall are shown, ranked by total plays. Shares are calculated within these 12 artists each month.",
+      "Dots mark each month's top artist, and labels show the highest and lowest leading shares. August 2026 has no records.",
+      "Source: Personal Last.fm listening history from Sep 2025–Oct 2026",
+      sep = "\n"
+    )
+  ) +
+
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.background = element_rect(fill = paper, color = NA),
+    panel.grid = element_blank(),
+    plot.title.position = "plot",
+    plot.title = element_text(
+      size = 20, face = "bold", color = ink
+    ),
+    plot.subtitle = element_text(
+      size = 11, color = "#596970",
+      margin = margin(b = 3)
+    ),
+    axis.text.y = element_text(
+      size = 10.5, color = ink, hjust = 1
+    ),
+    axis.text.x = element_text(
+      size = 9, color = ink, hjust = 0.5,
+      margin = margin(t = 6)
+    ),
+    legend.position = "top",
+    legend.justification = "right",
+    legend.box.just = "right",
+    legend.box.spacing = grid::unit(0, "pt"),
+    legend.margin = margin(0, 0, 0, 0),
+    legend.title = element_text(size = 10, face = "bold"),
+    legend.text = element_text(size = 9),
+    legend.key.width = grid::unit(0.9, "cm"),
+    plot.caption.position = "plot",
+    plot.caption = element_text(
+      size = 9, color = "#596970",
+      hjust = 0, margin = margin(t = 12)
+    ),
+    plot.margin = margin(8, 18, 10, 12)
+  )
+
+plot_final
+```
+
+
+
