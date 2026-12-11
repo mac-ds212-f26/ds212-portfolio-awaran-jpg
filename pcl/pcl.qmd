@@ -24,7 +24,17 @@ title: "Pre-Class Learning Summaries"
 
 ![Mindmap for Monday, October 19](1019-mindmap.png)
 
-![Mindmao for Friday, October 23](1023-mindmap.png)
+![Mindmap for Friday, October 23](1023-mindmap.png)
+
+![Mindmap for Monday, October 26](1026-mindmap.png)
+
+![Mindmap for Friday, October 30](1030-mindmap.png)
+
+![Mindmap for Wednesday, November 4](1104-mindmap.png)
+
+![Mindmap for Monday, November 9](1109-mindmap.png)
+
+![Mindmap for Monday, November 11](1111-mindmap.png)
 
 ## Quarto
 
