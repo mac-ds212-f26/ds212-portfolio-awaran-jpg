@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.25">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>Extra Sample 2 – COMP/STAT212 Portfolio</title>
+<title>The Cost of Inefficient Code – COMP/STAT212 Portfolio</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -57,13 +54,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
-
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../extra/extra-sample3.html" rel="next">
 <link href="../extra/extra-sample1.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -81,8 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -108,9 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-<script type="text/javascript" charset="UTF-8">
+}</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -125,14 +119,9 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<style>html{ scroll-behavior: smooth; }</style>
-
-
+</script><style>html{ scroll-behavior: smooth; }</style>
 <link rel="stylesheet" href="../style/custom.css">
 </head>
-
 <body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -298,30 +287,22 @@ cookieconsent.run({
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample2.html"><span class="chapter-title">Extra Sample 2</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample2.html"><span class="chapter-title">The Cost of Inefficient Code</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
-      </a>
+      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Arun Waran</a> 
         <div class="sidebar-tools-main">
@@ -341,7 +322,7 @@ cookieconsent.run({
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Welcome</span></a>
   </div>
@@ -354,8 +335,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
   </div>
@@ -366,7 +347,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -375,8 +356,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tt/hw01-tt.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Homework 01</span></a>
   </div>
@@ -397,7 +378,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
@@ -406,14 +387,14 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pcl/pcl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pre-Class Learning Summaries</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
@@ -422,8 +403,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../ica/ica-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ICA Sample 1</span></a>
   </div>
@@ -504,7 +485,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
@@ -513,39 +494,58 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 1</span></a>
+  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression Imputation Experiment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Extra Sample 2</span></a>
+  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">The Cost of Inefficient Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression Imputation Experiment</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li>
+<a href="#iteration-methods" id="toc-iteration-methods" class="nav-link" data-scroll-target="#iteration-methods">Iteration Methods</a>
+  <ul class="collapse">
+<li><a href="#for-loop-without-preallocated-storage" id="toc-for-loop-without-preallocated-storage" class="nav-link" data-scroll-target="#for-loop-without-preallocated-storage">For Loop Without Preallocated Storage</a></li>
+  <li><a href="#for-loop-with-preallocated-storage" id="toc-for-loop-with-preallocated-storage" class="nav-link" data-scroll-target="#for-loop-with-preallocated-storage">For Loop With Preallocated Storage</a></li>
+  <li><a href="#purrr-iteration" id="toc-purrr-iteration" class="nav-link" data-scroll-target="#purrr-iteration">Purrr Iteration</a></li>
+  <li><a href="#vectorization" id="toc-vectorization" class="nav-link" data-scroll-target="#vectorization">Vectorization</a></li>
+  <li><a href="#testing-the-functions" id="toc-testing-the-functions" class="nav-link" data-scroll-target="#testing-the-functions">Testing the Functions</a></li>
+  </ul>
+</li>
+  <li><a href="#benchmarking-experiment" id="toc-benchmarking-experiment" class="nav-link" data-scroll-target="#benchmarking-experiment">Benchmarking Experiment</a></li>
+  <li><a href="#execution-time" id="toc-execution-time" class="nav-link" data-scroll-target="#execution-time">Execution Time</a></li>
+  <li><a href="#memory-allocation" id="toc-memory-allocation" class="nav-link" data-scroll-target="#memory-allocation">Memory Allocation</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  </ul></nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample2.html"><span class="chapter-title">Extra Sample 2</span></a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Extra Sample 2</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample2.html"><span class="chapter-title">The Cost of Inefficient Code</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">The Cost of Inefficient Code</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -554,17 +554,279 @@ cookieconsent.run({
   
 
 
-</header>
-
-
-<p>Add content here</p>
+</header><section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>In ICAs 11 and 12, we explored several approaches to iteration in R and compared their computational efficiency. While different approaches can produce the same output, they can differ in the amount of time and memory allocation.</p>
+<p>In the ICAs, we compared four approaches at a fixed input size. I am now interested in exploring how the differences between these approaches change as the size of the input increases.</p>
+<p>In this experiment, I compare the computational time and memory requirements of four approaches to performing a numerical operation: a for loop without preallocated storage, a for loop with preallocated storage, iteration using <code>purrr</code>, and vectorization.</p>
+</section><section id="setup" class="level2"><h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(bench)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="iteration-methods" class="level2"><h2 class="anchored" data-anchor-id="iteration-methods">Iteration Methods</h2>
+<p>I first define four functions based on the approaches used in ICAs 11 and 12. Each function constructs a vector of integers from 1 to <code>n</code>, but uses a different approach to do so.</p>
+<section id="for-loop-without-preallocated-storage" class="level3"><h3 class="anchored" data-anchor-id="for-loop-without-preallocated-storage">For Loop Without Preallocated Storage</h3>
+<p>The first approach starts with an empty vector and appends an integer to the vector in each iteration.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>loop_no_storage <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb2-2"><a href="#cb2-2"></a>  x <span class="ot">&lt;-</span> <span class="fu">integer</span>()</span>
+<span id="cb2-3"><a href="#cb2-3"></a></span>
+<span id="cb2-4"><a href="#cb2-4"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb2-5"><a href="#cb2-5"></a>    x <span class="ot">&lt;-</span> <span class="fu">c</span>(x, i)</span>
+<span id="cb2-6"><a href="#cb2-6"></a>  }</span>
+<span id="cb2-7"><a href="#cb2-7"></a></span>
+<span id="cb2-8"><a href="#cb2-8"></a>  x</span>
+<span id="cb2-9"><a href="#cb2-9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="for-loop-with-preallocated-storage" class="level3"><h3 class="anchored" data-anchor-id="for-loop-with-preallocated-storage">For Loop With Preallocated Storage</h3>
+<p>The second approach allocates storage for the entire vector before iteration begins.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a>loop_with_storage <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb3-2"><a href="#cb3-2"></a>  x <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"integer"</span>, <span class="at">length =</span> n)</span>
+<span id="cb3-3"><a href="#cb3-3"></a></span>
+<span id="cb3-4"><a href="#cb3-4"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb3-5"><a href="#cb3-5"></a>    x[i] <span class="ot">&lt;-</span> i</span>
+<span id="cb3-6"><a href="#cb3-6"></a>  }</span>
+<span id="cb3-7"><a href="#cb3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8"></a>  x</span>
+<span id="cb3-9"><a href="#cb3-9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="purrr-iteration" class="level3"><h3 class="anchored" data-anchor-id="purrr-iteration">Purrr Iteration</h3>
+<p>The third approach uses <code>map_int()</code> to apply a function to each element and return an integer vector.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>purrr_map <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb4-2"><a href="#cb4-2"></a>  <span class="fu">map_int</span>(<span class="fu">seq_len</span>(n), <span class="sc">~</span> .x)</span>
+<span id="cb4-3"><a href="#cb4-3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="vectorization" class="level3"><h3 class="anchored" data-anchor-id="vectorization">Vectorization</h3>
+<p>The final approach uses the <code><a href="https://rdrr.io/r/base/seq.html">seq()</a></code> function to construct the vector without explicitly iterating over its elements.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>standard_func <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb5-2"><a href="#cb5-2"></a>  <span class="fu">seq</span>(<span class="dv">1</span>L, n)</span>
+<span id="cb5-3"><a href="#cb5-3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="testing-the-functions" class="level3"><h3 class="anchored" data-anchor-id="testing-the-functions">Testing the Functions</h3>
+<p>Before comparing computational efficiency, I check that all four functions can produce the same output.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>expected <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb6-2"><a href="#cb6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3"></a><span class="fu">identical</span>(<span class="fu">loop_no_storage</span>(<span class="dv">10</span>), expected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="fu">identical</span>(<span class="fu">loop_with_storage</span>(<span class="dv">10</span>), expected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="fu">identical</span>(<span class="fu">purrr_map</span>(<span class="dv">10</span>), expected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="fu">identical</span>(<span class="fu">standard_func</span>(<span class="dv">10</span>), expected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>All four approaches produce identical outputs. This allows us to compare their computational efficiency while holding the desired output constant.</p>
+</section></section><section id="benchmarking-experiment" class="level2"><h2 class="anchored" data-anchor-id="benchmarking-experiment">Benchmarking Experiment</h2>
+<p>We have previously compared the computational efficiency of the four approaches at a single input size. To investigate how these approaches scale, I define a function that performs the same comparison for a given input size.</p>
+<p>I use the median execution time and memory allocation to measure computational efficiency.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>benchmark_methods <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb14-2"><a href="#cb14-2"></a>  bench<span class="sc">::</span><span class="fu">mark</span>(</span>
+<span id="cb14-3"><a href="#cb14-3"></a>    <span class="at">loop_no_storage =</span> <span class="fu">loop_no_storage</span>(n),</span>
+<span id="cb14-4"><a href="#cb14-4"></a>    <span class="at">loop_with_storage =</span> <span class="fu">loop_with_storage</span>(n),</span>
+<span id="cb14-5"><a href="#cb14-5"></a>    <span class="at">purrr_map =</span> <span class="fu">purrr_map</span>(n),</span>
+<span id="cb14-6"><a href="#cb14-6"></a>    <span class="at">standard_func =</span> <span class="fu">standard_func</span>(n),</span>
+<span id="cb14-7"><a href="#cb14-7"></a>    <span class="at">iterations =</span> <span class="dv">10</span></span>
+<span id="cb14-8"><a href="#cb14-8"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb14-9"><a href="#cb14-9"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb14-10"><a href="#cb14-10"></a>      <span class="at">method =</span> <span class="fu">as.character</span>(expression),</span>
+<span id="cb14-11"><a href="#cb14-11"></a>      <span class="at">input_size =</span> n</span>
+<span id="cb14-12"><a href="#cb14-12"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb14-13"><a href="#cb14-13"></a>    <span class="fu">select</span>(method, input_size, median, mem_alloc)</span>
+<span id="cb14-14"><a href="#cb14-14"></a>}</span>
+<span id="cb14-15"><a href="#cb14-15"></a></span>
+<span id="cb14-16"><a href="#cb14-16"></a><span class="fu">benchmark_methods</span>(<span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  method            input_size   median mem_alloc
+  &lt;chr&gt;                  &lt;dbl&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
+1 loop_no_storage          100  18.53µs   20.98KB
+2 loop_with_storage        100   3.34µs      448B
+3 purrr_map                100  55.99µs      10KB
+4 standard_func            100   2.85µs    6.35KB</code></pre>
+</div>
+</div>
+<p>I then apply this function to five different input sizes using <code>map()</code>. This allows me to examine how the differences in computational efficiency change as the input size increases.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>input_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">5000</span>, <span class="dv">10000</span>, <span class="dv">50000</span>)</span>
+<span id="cb16-2"><a href="#cb16-2"></a></span>
+<span id="cb16-3"><a href="#cb16-3"></a>benchmark_results <span class="ot">&lt;-</span> <span class="fu">map</span>(input_sizes, benchmark_methods) <span class="sc">%&gt;%</span></span>
+<span id="cb16-4"><a href="#cb16-4"></a>  <span class="fu">bind_rows</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Execution time is expressed in milliseconds, and memory allocation is expressed in megabytes.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>benchmark_results <span class="ot">&lt;-</span> benchmark_results <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-3"><a href="#cb17-3"></a>    <span class="at">time_ms =</span> <span class="fu">as.numeric</span>(median) <span class="sc">*</span> <span class="dv">1000</span>,</span>
+<span id="cb17-4"><a href="#cb17-4"></a>    <span class="at">memory_mb =</span> <span class="fu">as.numeric</span>(mem_alloc) <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb17-5"><a href="#cb17-5"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb17-6"><a href="#cb17-6"></a>      method,</span>
+<span id="cb17-7"><a href="#cb17-7"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb17-8"><a href="#cb17-8"></a>        <span class="st">"loop_no_storage"</span>,</span>
+<span id="cb17-9"><a href="#cb17-9"></a>        <span class="st">"loop_with_storage"</span>,</span>
+<span id="cb17-10"><a href="#cb17-10"></a>        <span class="st">"purrr_map"</span>,</span>
+<span id="cb17-11"><a href="#cb17-11"></a>        <span class="st">"standard_func"</span></span>
+<span id="cb17-12"><a href="#cb17-12"></a>      ),</span>
+<span id="cb17-13"><a href="#cb17-13"></a>      <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb17-14"><a href="#cb17-14"></a>        <span class="st">"Loop without preallocation"</span>,</span>
+<span id="cb17-15"><a href="#cb17-15"></a>        <span class="st">"Loop with preallocation"</span>,</span>
+<span id="cb17-16"><a href="#cb17-16"></a>        <span class="st">"Purrr iteration"</span>,</span>
+<span id="cb17-17"><a href="#cb17-17"></a>        <span class="st">"Vectorization"</span></span>
+<span id="cb17-18"><a href="#cb17-18"></a>      )</span>
+<span id="cb17-19"><a href="#cb17-19"></a>    )</span>
+<span id="cb17-20"><a href="#cb17-20"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The table below compares the computational efficiency of the four approaches at the largest input size.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>benchmark_results <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2"></a>  <span class="fu">filter</span>(input_size <span class="sc">==</span> <span class="fu">max</span>(input_size)) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3"></a>  <span class="fu">select</span>(method, median, mem_alloc) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="#cb18-4"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-5"><a href="#cb18-5"></a>    <span class="at">median =</span> <span class="fu">as.character</span>(median),</span>
+<span id="cb18-6"><a href="#cb18-6"></a>    <span class="at">mem_alloc =</span> <span class="fu">as.character</span>(mem_alloc)</span>
+<span id="cb18-7"><a href="#cb18-7"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb18-8"><a href="#cb18-8"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb18-9"><a href="#cb18-9"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Method"</span>, <span class="st">"Median Execution Time"</span>,</span>
+<span id="cb18-10"><a href="#cb18-10"></a>                  <span class="st">"Memory Allocation"</span>),</span>
+<span id="cb18-11"><a href="#cb18-11"></a>    <span class="at">caption =</span> <span class="st">"Computational efficiency at an input size of 50,000."</span></span>
+<span id="cb18-12"><a href="#cb18-12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Computational efficiency at an input size of 50,000.</caption>
+<thead><tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Median Execution Time</th>
+<th style="text-align: left;">Memory Allocation</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Loop without preallocation</td>
+<td style="text-align: left;">1.55s</td>
+<td style="text-align: left;">4.66GB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Loop with preallocation</td>
+<td style="text-align: left;">1.3ms</td>
+<td style="text-align: left;">195.36KB</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Purrr iteration</td>
+<td style="text-align: left;">19.25ms</td>
+<td style="text-align: left;">195.36KB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vectorization</td>
+<td style="text-align: left;">2.6µs</td>
+<td style="text-align: left;">0B</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section><section id="execution-time" class="level2"><h2 class="anchored" data-anchor-id="execution-time">Execution Time</h2>
+<p>I first examine how the execution time of each approach changes as the input size increases, with logarithmic scales on both axes.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="fu">ggplot</span>(benchmark_results,</span>
+<span id="cb19-2"><a href="#cb19-2"></a>       <span class="fu">aes</span>(<span class="at">x =</span> input_size, <span class="at">y =</span> time_ms,</span>
+<span id="cb19-3"><a href="#cb19-3"></a>           <span class="at">color =</span> method)) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-5"><a href="#cb19-5"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb19-6"><a href="#cb19-6"></a>  <span class="fu">scale_x_log10</span>(</span>
+<span id="cb19-7"><a href="#cb19-7"></a>    <span class="at">breaks =</span> input_sizes,</span>
+<span id="cb19-8"><a href="#cb19-8"></a>    <span class="at">labels =</span> scales<span class="sc">::</span>comma</span>
+<span id="cb19-9"><a href="#cb19-9"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-10"><a href="#cb19-10"></a>  <span class="fu">scale_y_log10</span>(</span>
+<span id="cb19-11"><a href="#cb19-11"></a>    <span class="at">breaks =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">3</span>),</span>
+<span id="cb19-12"><a href="#cb19-12"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>()</span>
+<span id="cb19-13"><a href="#cb19-13"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-14"><a href="#cb19-14"></a>  <span class="fu">labs</span>(</span>
+<span id="cb19-15"><a href="#cb19-15"></a>    <span class="at">title =</span> <span class="st">"Execution Time by Input Size"</span>,</span>
+<span id="cb19-16"><a href="#cb19-16"></a>    <span class="at">x =</span> <span class="st">"Input Size"</span>,</span>
+<span id="cb19-17"><a href="#cb19-17"></a>    <span class="at">y =</span> <span class="st">"Median Execution Time (ms)"</span>,</span>
+<span id="cb19-18"><a href="#cb19-18"></a>    <span class="at">color =</span> <span class="st">"Method"</span></span>
+<span id="cb19-19"><a href="#cb19-19"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-20"><a href="#cb19-20"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb19-21"><a href="#cb19-21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb19-22"><a href="#cb19-22"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample2_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We see that the differences in execution time become considerably more pronounced as the input size increases. While the loop without preallocated storage initially outperforms purrr iteration, it becomes the slowest approach at larger input sizes. At an input size of 50,000, the loop with preallocated storage is approximately 1,190 times faster than the loop without preallocated storage. The execution time of the vectorized approach, meanwhile, remains relatively constant across the input sizes considered.</p>
+</section><section id="memory-allocation" class="level2"><h2 class="anchored" data-anchor-id="memory-allocation">Memory Allocation</h2>
+<p>I next examine how the amount of memory allocated by each approach changes as the input size increases.</p>
+<p>Since the vectorized approach reports zero memory allocation, I use a pseudo-logarithmic scale on the vertical axis.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="fu">ggplot</span>(benchmark_results,</span>
+<span id="cb20-2"><a href="#cb20-2"></a>       <span class="fu">aes</span>(<span class="at">x =</span> input_size, <span class="at">y =</span> memory_mb,</span>
+<span id="cb20-3"><a href="#cb20-3"></a>           <span class="at">color =</span> method)) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">linetype =</span> method), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb20-6"><a href="#cb20-6"></a>  <span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb20-7"><a href="#cb20-7"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"solid"</span>, <span class="st">"dashed"</span>, <span class="st">"solid"</span>)</span>
+<span id="cb20-8"><a href="#cb20-8"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-9"><a href="#cb20-9"></a>  <span class="fu">scale_x_log10</span>(</span>
+<span id="cb20-10"><a href="#cb20-10"></a>    <span class="at">breaks =</span> input_sizes,</span>
+<span id="cb20-11"><a href="#cb20-11"></a>    <span class="at">labels =</span> scales<span class="sc">::</span>comma</span>
+<span id="cb20-12"><a href="#cb20-12"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-13"><a href="#cb20-13"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb20-14"><a href="#cb20-14"></a>    <span class="at">trans =</span> scales<span class="sc">::</span><span class="fu">pseudo_log_trans</span>(</span>
+<span id="cb20-15"><a href="#cb20-15"></a>      <span class="at">sigma =</span> <span class="fl">0.0001</span>, <span class="at">base =</span> <span class="dv">10</span></span>
+<span id="cb20-16"><a href="#cb20-16"></a>    ),</span>
+<span id="cb20-17"><a href="#cb20-17"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>),</span>
+<span id="cb20-18"><a href="#cb20-18"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>()</span>
+<span id="cb20-19"><a href="#cb20-19"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-20"><a href="#cb20-20"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-21"><a href="#cb20-21"></a>    <span class="at">title =</span> <span class="st">"Memory Allocation by Input Size"</span>,</span>
+<span id="cb20-22"><a href="#cb20-22"></a>    <span class="at">x =</span> <span class="st">"Input Size"</span>,</span>
+<span id="cb20-23"><a href="#cb20-23"></a>    <span class="at">y =</span> <span class="st">"Memory Allocation (MB)"</span>,</span>
+<span id="cb20-24"><a href="#cb20-24"></a>    <span class="at">color =</span> <span class="st">"Method"</span>,</span>
+<span id="cb20-25"><a href="#cb20-25"></a>    <span class="at">linetype =</span> <span class="st">"Method"</span></span>
+<span id="cb20-26"><a href="#cb20-26"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-27"><a href="#cb20-27"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb20-28"><a href="#cb20-28"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb20-29"><a href="#cb20-29"></a>  <span class="fu">guides</span>(</span>
+<span id="cb20-30"><a href="#cb20-30"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb20-31"><a href="#cb20-31"></a>    <span class="at">linetype =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb20-32"><a href="#cb20-32"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample2_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="discussion" class="level2"><h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>The results overall confirm the importance of considering computational efficiency when selecting an approach to iteration in R. Although the differences between approaches may seem small when working with small datasets, they can become substantial as the size of the input increases. Particularly, repeatedly allocating storage can be considerably more expensive than allocating the necessary storage before iteration begins.</p>
+<p>The results also show that an approach that is efficient in terms of memory allocation is not always equally efficient in terms of execution time. Although purrr iteration and the preallocated loop allocated identical amounts of memory in this experiment, the latter consistently performed faster.</p>
+<p>This experiment does have some limitations. Constructing a vector of consecutive integers is relatively simple, which contributes to the particularly strong performance of the vectorizerd approach. The memory allocation measured here also represents a cumulative allocation rather than peak memory usage. The precise results can also vary depending on the hardware and software used.</p>
 
 
 <!-- -->
 
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1032,25 +1294,286 @@ cookieconsent.run({
       }
     }
   });
-  </script>
-<nav class="page-navigation column-page-right">
-  <div class="nav-page nav-page-previous">
-      <a href="../extra/extra-sample1.html" class="pagination-link" aria-label="Extra Sample 1">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Extra Sample 1</span></span>
+  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
+      <a href="../extra/extra-sample1.html" class="pagination-link" aria-label="Regression Imputation Experiment">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Regression Imputation Experiment</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../extra/extra-sample3.html" class="pagination-link" aria-label="Regression Imputation Experiment">
+        <span class="nav-page-text"><span class="chapter-title">Regression Imputation Experiment</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="an">title:</span><span class="co"> "Extra Sample 2"</span></span>
-<span id="cb1-3"><a href="#cb1-3"></a><span class="co">---</span></span>
-<span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a>Add content here</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1"></a><span class="co">---</span></span>
+<span id="cb21-2"><a href="#cb21-2"></a><span class="an">title:</span><span class="co"> "The Cost of Inefficient Code"</span></span>
+<span id="cb21-3"><a href="#cb21-3"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb21-4"><a href="#cb21-4"></a><span class="an">execute:</span></span>
+<span id="cb21-5"><a href="#cb21-5"></a><span class="co">  warning: false</span></span>
+<span id="cb21-6"><a href="#cb21-6"></a><span class="co">  message: false</span></span>
+<span id="cb21-7"><a href="#cb21-7"></a><span class="co">  echo: true</span></span>
+<span id="cb21-8"><a href="#cb21-8"></a><span class="co">---</span></span>
+<span id="cb21-9"><a href="#cb21-9"></a></span>
+<span id="cb21-10"><a href="#cb21-10"></a><span class="fu">## Introduction</span></span>
+<span id="cb21-11"><a href="#cb21-11"></a></span>
+<span id="cb21-12"><a href="#cb21-12"></a>In ICAs 11 and 12, we explored several approaches to iteration in R and compared their computational efficiency. While different approaches can produce the same output, they can differ in the amount of time and memory allocation.</span>
+<span id="cb21-13"><a href="#cb21-13"></a></span>
+<span id="cb21-14"><a href="#cb21-14"></a>In the ICAs, we compared four approaches at a fixed input size. I am now interested in exploring how the differences between these approaches change as the size of the input increases.</span>
+<span id="cb21-15"><a href="#cb21-15"></a></span>
+<span id="cb21-16"><a href="#cb21-16"></a>In this experiment, I compare the computational time and memory requirements of four approaches to performing a numerical operation: a for loop without preallocated storage, a for loop with preallocated storage, iteration using <span class="in">`purrr`</span>, and vectorization.</span>
+<span id="cb21-17"><a href="#cb21-17"></a></span>
+<span id="cb21-18"><a href="#cb21-18"></a><span class="fu">## Setup</span></span>
+<span id="cb21-19"><a href="#cb21-19"></a></span>
+<span id="cb21-22"><a href="#cb21-22"></a><span class="in">```{r}</span></span>
+<span id="cb21-23"><a href="#cb21-23"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb21-24"><a href="#cb21-24"></a><span class="fu">library</span>(bench)</span>
+<span id="cb21-25"><a href="#cb21-25"></a></span>
+<span id="cb21-26"><a href="#cb21-26"></a><span class="in">```</span></span>
+<span id="cb21-27"><a href="#cb21-27"></a></span>
+<span id="cb21-28"><a href="#cb21-28"></a><span class="fu">## Iteration Methods</span></span>
+<span id="cb21-29"><a href="#cb21-29"></a></span>
+<span id="cb21-30"><a href="#cb21-30"></a>I first define four functions based on the approaches used in ICAs 11 and 12. Each function constructs a vector of integers from 1 to <span class="in">`n`</span>, but uses a different approach to do so.</span>
+<span id="cb21-31"><a href="#cb21-31"></a></span>
+<span id="cb21-32"><a href="#cb21-32"></a><span class="fu">### For Loop Without Preallocated Storage</span></span>
+<span id="cb21-33"><a href="#cb21-33"></a></span>
+<span id="cb21-34"><a href="#cb21-34"></a>The first approach starts with an empty vector and appends an integer to the vector in each iteration.</span>
+<span id="cb21-35"><a href="#cb21-35"></a></span>
+<span id="cb21-38"><a href="#cb21-38"></a><span class="in">```{r}</span></span>
+<span id="cb21-39"><a href="#cb21-39"></a>loop_no_storage <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb21-40"><a href="#cb21-40"></a>  x <span class="ot">&lt;-</span> <span class="fu">integer</span>()</span>
+<span id="cb21-41"><a href="#cb21-41"></a></span>
+<span id="cb21-42"><a href="#cb21-42"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb21-43"><a href="#cb21-43"></a>    x <span class="ot">&lt;-</span> <span class="fu">c</span>(x, i)</span>
+<span id="cb21-44"><a href="#cb21-44"></a>  }</span>
+<span id="cb21-45"><a href="#cb21-45"></a></span>
+<span id="cb21-46"><a href="#cb21-46"></a>  x</span>
+<span id="cb21-47"><a href="#cb21-47"></a>}</span>
+<span id="cb21-48"><a href="#cb21-48"></a></span>
+<span id="cb21-49"><a href="#cb21-49"></a><span class="in">```</span></span>
+<span id="cb21-50"><a href="#cb21-50"></a></span>
+<span id="cb21-51"><a href="#cb21-51"></a><span class="fu">### For Loop With Preallocated Storage</span></span>
+<span id="cb21-52"><a href="#cb21-52"></a></span>
+<span id="cb21-53"><a href="#cb21-53"></a>The second approach allocates storage for the entire vector before iteration begins.</span>
+<span id="cb21-54"><a href="#cb21-54"></a></span>
+<span id="cb21-57"><a href="#cb21-57"></a><span class="in">```{r}</span></span>
+<span id="cb21-58"><a href="#cb21-58"></a>loop_with_storage <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb21-59"><a href="#cb21-59"></a>  x <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"integer"</span>, <span class="at">length =</span> n)</span>
+<span id="cb21-60"><a href="#cb21-60"></a></span>
+<span id="cb21-61"><a href="#cb21-61"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb21-62"><a href="#cb21-62"></a>    x[i] <span class="ot">&lt;-</span> i</span>
+<span id="cb21-63"><a href="#cb21-63"></a>  }</span>
+<span id="cb21-64"><a href="#cb21-64"></a></span>
+<span id="cb21-65"><a href="#cb21-65"></a>  x</span>
+<span id="cb21-66"><a href="#cb21-66"></a>}</span>
+<span id="cb21-67"><a href="#cb21-67"></a></span>
+<span id="cb21-68"><a href="#cb21-68"></a><span class="in">```</span></span>
+<span id="cb21-69"><a href="#cb21-69"></a></span>
+<span id="cb21-70"><a href="#cb21-70"></a><span class="fu">### Purrr Iteration</span></span>
+<span id="cb21-71"><a href="#cb21-71"></a></span>
+<span id="cb21-72"><a href="#cb21-72"></a>The third approach uses <span class="in">`map_int()`</span> to apply a function to each element and return an integer vector.</span>
+<span id="cb21-73"><a href="#cb21-73"></a></span>
+<span id="cb21-76"><a href="#cb21-76"></a><span class="in">```{r}</span></span>
+<span id="cb21-77"><a href="#cb21-77"></a>purrr_map <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb21-78"><a href="#cb21-78"></a>  <span class="fu">map_int</span>(<span class="fu">seq_len</span>(n), <span class="sc">~</span> .x)</span>
+<span id="cb21-79"><a href="#cb21-79"></a>}</span>
+<span id="cb21-80"><a href="#cb21-80"></a><span class="in">```</span></span>
+<span id="cb21-81"><a href="#cb21-81"></a></span>
+<span id="cb21-82"><a href="#cb21-82"></a><span class="fu">### Vectorization</span></span>
+<span id="cb21-83"><a href="#cb21-83"></a></span>
+<span id="cb21-84"><a href="#cb21-84"></a>The final approach uses the <span class="in">`seq()`</span> function to construct the vector without explicitly iterating over its elements.</span>
+<span id="cb21-85"><a href="#cb21-85"></a></span>
+<span id="cb21-88"><a href="#cb21-88"></a><span class="in">```{r}</span></span>
+<span id="cb21-89"><a href="#cb21-89"></a>standard_func <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb21-90"><a href="#cb21-90"></a>  <span class="fu">seq</span>(<span class="dv">1</span>L, n)</span>
+<span id="cb21-91"><a href="#cb21-91"></a>}</span>
+<span id="cb21-92"><a href="#cb21-92"></a><span class="in">```</span></span>
+<span id="cb21-93"><a href="#cb21-93"></a></span>
+<span id="cb21-94"><a href="#cb21-94"></a><span class="fu">### Testing the Functions</span></span>
+<span id="cb21-95"><a href="#cb21-95"></a></span>
+<span id="cb21-96"><a href="#cb21-96"></a>Before comparing computational efficiency, I check that all four functions can produce the same output.</span>
+<span id="cb21-97"><a href="#cb21-97"></a></span>
+<span id="cb21-100"><a href="#cb21-100"></a><span class="in">```{r}</span></span>
+<span id="cb21-101"><a href="#cb21-101"></a>expected <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb21-102"><a href="#cb21-102"></a></span>
+<span id="cb21-103"><a href="#cb21-103"></a><span class="fu">identical</span>(<span class="fu">loop_no_storage</span>(<span class="dv">10</span>), expected)</span>
+<span id="cb21-104"><a href="#cb21-104"></a><span class="fu">identical</span>(<span class="fu">loop_with_storage</span>(<span class="dv">10</span>), expected)</span>
+<span id="cb21-105"><a href="#cb21-105"></a><span class="fu">identical</span>(<span class="fu">purrr_map</span>(<span class="dv">10</span>), expected)</span>
+<span id="cb21-106"><a href="#cb21-106"></a><span class="fu">identical</span>(<span class="fu">standard_func</span>(<span class="dv">10</span>), expected)</span>
+<span id="cb21-107"><a href="#cb21-107"></a><span class="in">```</span></span>
+<span id="cb21-108"><a href="#cb21-108"></a></span>
+<span id="cb21-109"><a href="#cb21-109"></a>All four approaches produce identical outputs. This allows us to compare their computational efficiency while holding the desired output constant.</span>
+<span id="cb21-110"><a href="#cb21-110"></a></span>
+<span id="cb21-111"><a href="#cb21-111"></a><span class="fu">## Benchmarking Experiment</span></span>
+<span id="cb21-112"><a href="#cb21-112"></a></span>
+<span id="cb21-113"><a href="#cb21-113"></a>We have previously compared the computational efficiency of the four approaches at a single input size. To investigate how these approaches scale, I define a function that performs the same comparison for a given input size.</span>
+<span id="cb21-114"><a href="#cb21-114"></a></span>
+<span id="cb21-115"><a href="#cb21-115"></a>I use the median execution time and memory allocation to measure computational efficiency.</span>
+<span id="cb21-116"><a href="#cb21-116"></a></span>
+<span id="cb21-119"><a href="#cb21-119"></a><span class="in">```{r}</span></span>
+<span id="cb21-120"><a href="#cb21-120"></a>benchmark_methods <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb21-121"><a href="#cb21-121"></a>  bench<span class="sc">::</span><span class="fu">mark</span>(</span>
+<span id="cb21-122"><a href="#cb21-122"></a>    <span class="at">loop_no_storage =</span> <span class="fu">loop_no_storage</span>(n),</span>
+<span id="cb21-123"><a href="#cb21-123"></a>    <span class="at">loop_with_storage =</span> <span class="fu">loop_with_storage</span>(n),</span>
+<span id="cb21-124"><a href="#cb21-124"></a>    <span class="at">purrr_map =</span> <span class="fu">purrr_map</span>(n),</span>
+<span id="cb21-125"><a href="#cb21-125"></a>    <span class="at">standard_func =</span> <span class="fu">standard_func</span>(n),</span>
+<span id="cb21-126"><a href="#cb21-126"></a>    <span class="at">iterations =</span> <span class="dv">10</span></span>
+<span id="cb21-127"><a href="#cb21-127"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb21-128"><a href="#cb21-128"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb21-129"><a href="#cb21-129"></a>      <span class="at">method =</span> <span class="fu">as.character</span>(expression),</span>
+<span id="cb21-130"><a href="#cb21-130"></a>      <span class="at">input_size =</span> n</span>
+<span id="cb21-131"><a href="#cb21-131"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb21-132"><a href="#cb21-132"></a>    <span class="fu">select</span>(method, input_size, median, mem_alloc)</span>
+<span id="cb21-133"><a href="#cb21-133"></a>}</span>
+<span id="cb21-134"><a href="#cb21-134"></a></span>
+<span id="cb21-135"><a href="#cb21-135"></a><span class="fu">benchmark_methods</span>(<span class="dv">100</span>)</span>
+<span id="cb21-136"><a href="#cb21-136"></a></span>
+<span id="cb21-137"><a href="#cb21-137"></a><span class="in">```</span></span>
+<span id="cb21-138"><a href="#cb21-138"></a></span>
+<span id="cb21-139"><a href="#cb21-139"></a>I then apply this function to five different input sizes using <span class="in">`map()`</span>. This allows me to examine how the differences in computational efficiency change as the input size increases.</span>
+<span id="cb21-140"><a href="#cb21-140"></a></span>
+<span id="cb21-143"><a href="#cb21-143"></a><span class="in">```{r}</span></span>
+<span id="cb21-144"><a href="#cb21-144"></a>input_sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">5000</span>, <span class="dv">10000</span>, <span class="dv">50000</span>)</span>
+<span id="cb21-145"><a href="#cb21-145"></a></span>
+<span id="cb21-146"><a href="#cb21-146"></a>benchmark_results <span class="ot">&lt;-</span> <span class="fu">map</span>(input_sizes, benchmark_methods) <span class="sc">%&gt;%</span></span>
+<span id="cb21-147"><a href="#cb21-147"></a>  <span class="fu">bind_rows</span>()</span>
+<span id="cb21-148"><a href="#cb21-148"></a></span>
+<span id="cb21-149"><a href="#cb21-149"></a><span class="in">```</span></span>
+<span id="cb21-150"><a href="#cb21-150"></a></span>
+<span id="cb21-151"><a href="#cb21-151"></a>Execution time is expressed in milliseconds, and memory allocation is expressed in megabytes.</span>
+<span id="cb21-152"><a href="#cb21-152"></a></span>
+<span id="cb21-155"><a href="#cb21-155"></a><span class="in">```{r}</span></span>
+<span id="cb21-156"><a href="#cb21-156"></a>benchmark_results <span class="ot">&lt;-</span> benchmark_results <span class="sc">%&gt;%</span></span>
+<span id="cb21-157"><a href="#cb21-157"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb21-158"><a href="#cb21-158"></a>    <span class="at">time_ms =</span> <span class="fu">as.numeric</span>(median) <span class="sc">*</span> <span class="dv">1000</span>,</span>
+<span id="cb21-159"><a href="#cb21-159"></a>    <span class="at">memory_mb =</span> <span class="fu">as.numeric</span>(mem_alloc) <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb21-160"><a href="#cb21-160"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb21-161"><a href="#cb21-161"></a>      method,</span>
+<span id="cb21-162"><a href="#cb21-162"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb21-163"><a href="#cb21-163"></a>        <span class="st">"loop_no_storage"</span>,</span>
+<span id="cb21-164"><a href="#cb21-164"></a>        <span class="st">"loop_with_storage"</span>,</span>
+<span id="cb21-165"><a href="#cb21-165"></a>        <span class="st">"purrr_map"</span>,</span>
+<span id="cb21-166"><a href="#cb21-166"></a>        <span class="st">"standard_func"</span></span>
+<span id="cb21-167"><a href="#cb21-167"></a>      ),</span>
+<span id="cb21-168"><a href="#cb21-168"></a>      <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb21-169"><a href="#cb21-169"></a>        <span class="st">"Loop without preallocation"</span>,</span>
+<span id="cb21-170"><a href="#cb21-170"></a>        <span class="st">"Loop with preallocation"</span>,</span>
+<span id="cb21-171"><a href="#cb21-171"></a>        <span class="st">"Purrr iteration"</span>,</span>
+<span id="cb21-172"><a href="#cb21-172"></a>        <span class="st">"Vectorization"</span></span>
+<span id="cb21-173"><a href="#cb21-173"></a>      )</span>
+<span id="cb21-174"><a href="#cb21-174"></a>    )</span>
+<span id="cb21-175"><a href="#cb21-175"></a>  )</span>
+<span id="cb21-176"><a href="#cb21-176"></a></span>
+<span id="cb21-177"><a href="#cb21-177"></a><span class="in">```</span></span>
+<span id="cb21-178"><a href="#cb21-178"></a></span>
+<span id="cb21-179"><a href="#cb21-179"></a>The table below compares the computational efficiency of the four approaches at the largest input size.</span>
+<span id="cb21-180"><a href="#cb21-180"></a></span>
+<span id="cb21-183"><a href="#cb21-183"></a><span class="in">```{r}</span></span>
+<span id="cb21-184"><a href="#cb21-184"></a>benchmark_results <span class="sc">%&gt;%</span></span>
+<span id="cb21-185"><a href="#cb21-185"></a>  <span class="fu">filter</span>(input_size <span class="sc">==</span> <span class="fu">max</span>(input_size)) <span class="sc">%&gt;%</span></span>
+<span id="cb21-186"><a href="#cb21-186"></a>  <span class="fu">select</span>(method, median, mem_alloc) <span class="sc">%&gt;%</span></span>
+<span id="cb21-187"><a href="#cb21-187"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb21-188"><a href="#cb21-188"></a>    <span class="at">median =</span> <span class="fu">as.character</span>(median),</span>
+<span id="cb21-189"><a href="#cb21-189"></a>    <span class="at">mem_alloc =</span> <span class="fu">as.character</span>(mem_alloc)</span>
+<span id="cb21-190"><a href="#cb21-190"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb21-191"><a href="#cb21-191"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb21-192"><a href="#cb21-192"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Method"</span>, <span class="st">"Median Execution Time"</span>,</span>
+<span id="cb21-193"><a href="#cb21-193"></a>                  <span class="st">"Memory Allocation"</span>),</span>
+<span id="cb21-194"><a href="#cb21-194"></a>    <span class="at">caption =</span> <span class="st">"Computational efficiency at an input size of 50,000."</span></span>
+<span id="cb21-195"><a href="#cb21-195"></a>  )</span>
+<span id="cb21-196"><a href="#cb21-196"></a></span>
+<span id="cb21-197"><a href="#cb21-197"></a><span class="in">```</span></span>
+<span id="cb21-198"><a href="#cb21-198"></a></span>
+<span id="cb21-199"><a href="#cb21-199"></a><span class="fu">## Execution Time</span></span>
+<span id="cb21-200"><a href="#cb21-200"></a></span>
+<span id="cb21-201"><a href="#cb21-201"></a>I first examine how the execution time of each approach changes as the input size increases, with logarithmic scales on both axes.</span>
+<span id="cb21-202"><a href="#cb21-202"></a></span>
+<span id="cb21-205"><a href="#cb21-205"></a><span class="in">```{r}</span></span>
+<span id="cb21-206"><a href="#cb21-206"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb21-207"><a href="#cb21-207"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb21-208"><a href="#cb21-208"></a></span>
+<span id="cb21-209"><a href="#cb21-209"></a><span class="fu">ggplot</span>(benchmark_results,</span>
+<span id="cb21-210"><a href="#cb21-210"></a>       <span class="fu">aes</span>(<span class="at">x =</span> input_size, <span class="at">y =</span> time_ms,</span>
+<span id="cb21-211"><a href="#cb21-211"></a>           <span class="at">color =</span> method)) <span class="sc">+</span></span>
+<span id="cb21-212"><a href="#cb21-212"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-213"><a href="#cb21-213"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-214"><a href="#cb21-214"></a>  <span class="fu">scale_x_log10</span>(</span>
+<span id="cb21-215"><a href="#cb21-215"></a>    <span class="at">breaks =</span> input_sizes,</span>
+<span id="cb21-216"><a href="#cb21-216"></a>    <span class="at">labels =</span> scales<span class="sc">::</span>comma</span>
+<span id="cb21-217"><a href="#cb21-217"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-218"><a href="#cb21-218"></a>  <span class="fu">scale_y_log10</span>(</span>
+<span id="cb21-219"><a href="#cb21-219"></a>    <span class="at">breaks =</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">3</span>),</span>
+<span id="cb21-220"><a href="#cb21-220"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>()</span>
+<span id="cb21-221"><a href="#cb21-221"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-222"><a href="#cb21-222"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-223"><a href="#cb21-223"></a>    <span class="at">title =</span> <span class="st">"Execution Time by Input Size"</span>,</span>
+<span id="cb21-224"><a href="#cb21-224"></a>    <span class="at">x =</span> <span class="st">"Input Size"</span>,</span>
+<span id="cb21-225"><a href="#cb21-225"></a>    <span class="at">y =</span> <span class="st">"Median Execution Time (ms)"</span>,</span>
+<span id="cb21-226"><a href="#cb21-226"></a>    <span class="at">color =</span> <span class="st">"Method"</span></span>
+<span id="cb21-227"><a href="#cb21-227"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-228"><a href="#cb21-228"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb21-229"><a href="#cb21-229"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb21-230"><a href="#cb21-230"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>))</span>
+<span id="cb21-231"><a href="#cb21-231"></a></span>
+<span id="cb21-232"><a href="#cb21-232"></a><span class="in">```</span></span>
+<span id="cb21-233"><a href="#cb21-233"></a></span>
+<span id="cb21-234"><a href="#cb21-234"></a>We see that the differences in execution time become considerably more pronounced as the input size increases. While the loop without preallocated storage initially outperforms purrr iteration, it becomes the slowest approach at larger input sizes. At an input size of 50,000, the loop with preallocated storage is approximately 1,190 times faster than the loop without preallocated storage. The execution time of the vectorized approach, meanwhile, remains relatively constant across the input sizes considered.</span>
+<span id="cb21-235"><a href="#cb21-235"></a></span>
+<span id="cb21-236"><a href="#cb21-236"></a><span class="fu">## Memory Allocation</span></span>
+<span id="cb21-237"><a href="#cb21-237"></a></span>
+<span id="cb21-238"><a href="#cb21-238"></a>I next examine how the amount of memory allocated by each approach changes as the input size increases.</span>
+<span id="cb21-239"><a href="#cb21-239"></a></span>
+<span id="cb21-240"><a href="#cb21-240"></a>Since the vectorized approach reports zero memory allocation, I use a pseudo-logarithmic scale on the vertical axis.</span>
+<span id="cb21-241"><a href="#cb21-241"></a></span>
+<span id="cb21-244"><a href="#cb21-244"></a><span class="in">```{r}</span></span>
+<span id="cb21-245"><a href="#cb21-245"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb21-246"><a href="#cb21-246"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb21-247"><a href="#cb21-247"></a></span>
+<span id="cb21-248"><a href="#cb21-248"></a><span class="fu">ggplot</span>(benchmark_results,</span>
+<span id="cb21-249"><a href="#cb21-249"></a>       <span class="fu">aes</span>(<span class="at">x =</span> input_size, <span class="at">y =</span> memory_mb,</span>
+<span id="cb21-250"><a href="#cb21-250"></a>           <span class="at">color =</span> method)) <span class="sc">+</span></span>
+<span id="cb21-251"><a href="#cb21-251"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">linetype =</span> method), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-252"><a href="#cb21-252"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-253"><a href="#cb21-253"></a>  <span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb21-254"><a href="#cb21-254"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"solid"</span>, <span class="st">"dashed"</span>, <span class="st">"solid"</span>)</span>
+<span id="cb21-255"><a href="#cb21-255"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-256"><a href="#cb21-256"></a>  <span class="fu">scale_x_log10</span>(</span>
+<span id="cb21-257"><a href="#cb21-257"></a>    <span class="at">breaks =</span> input_sizes,</span>
+<span id="cb21-258"><a href="#cb21-258"></a>    <span class="at">labels =</span> scales<span class="sc">::</span>comma</span>
+<span id="cb21-259"><a href="#cb21-259"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-260"><a href="#cb21-260"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb21-261"><a href="#cb21-261"></a>    <span class="at">trans =</span> scales<span class="sc">::</span><span class="fu">pseudo_log_trans</span>(</span>
+<span id="cb21-262"><a href="#cb21-262"></a>      <span class="at">sigma =</span> <span class="fl">0.0001</span>, <span class="at">base =</span> <span class="dv">10</span></span>
+<span id="cb21-263"><a href="#cb21-263"></a>    ),</span>
+<span id="cb21-264"><a href="#cb21-264"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>),</span>
+<span id="cb21-265"><a href="#cb21-265"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>()</span>
+<span id="cb21-266"><a href="#cb21-266"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-267"><a href="#cb21-267"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-268"><a href="#cb21-268"></a>    <span class="at">title =</span> <span class="st">"Memory Allocation by Input Size"</span>,</span>
+<span id="cb21-269"><a href="#cb21-269"></a>    <span class="at">x =</span> <span class="st">"Input Size"</span>,</span>
+<span id="cb21-270"><a href="#cb21-270"></a>    <span class="at">y =</span> <span class="st">"Memory Allocation (MB)"</span>,</span>
+<span id="cb21-271"><a href="#cb21-271"></a>    <span class="at">color =</span> <span class="st">"Method"</span>,</span>
+<span id="cb21-272"><a href="#cb21-272"></a>    <span class="at">linetype =</span> <span class="st">"Method"</span></span>
+<span id="cb21-273"><a href="#cb21-273"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-274"><a href="#cb21-274"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb21-275"><a href="#cb21-275"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb21-276"><a href="#cb21-276"></a>  <span class="fu">guides</span>(</span>
+<span id="cb21-277"><a href="#cb21-277"></a>    <span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb21-278"><a href="#cb21-278"></a>    <span class="at">linetype =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb21-279"><a href="#cb21-279"></a>  )</span>
+<span id="cb21-280"><a href="#cb21-280"></a></span>
+<span id="cb21-281"><a href="#cb21-281"></a><span class="in">```</span></span>
+<span id="cb21-282"><a href="#cb21-282"></a></span>
+<span id="cb21-283"><a href="#cb21-283"></a><span class="fu">## Discussion</span></span>
+<span id="cb21-284"><a href="#cb21-284"></a></span>
+<span id="cb21-285"><a href="#cb21-285"></a>The results overall confirm the importance of considering computational efficiency when selecting an approach to iteration in R. Although the differences between approaches may seem small when working with small datasets, they can become substantial as the size of the input increases. Particularly, repeatedly allocating storage can be considerably more expensive than allocating the necessary storage before iteration begins.</span>
+<span id="cb21-286"><a href="#cb21-286"></a></span>
+<span id="cb21-287"><a href="#cb21-287"></a>The results also show that an approach that is efficient in terms of memory allocation is not always equally efficient in terms of execution time. Although purrr iteration and the preallocated loop allocated identical amounts of memory in this experiment, the latter consistently performed faster.</span>
+<span id="cb21-288"><a href="#cb21-288"></a></span>
+<span id="cb21-289"><a href="#cb21-289"></a>This experiment does have some limitations. Constructing a vector of consecutive integers is relatively simple, which contributes to the particularly strong performance of the vectorizerd approach. The memory allocation measured here also represents a cumulative allocation rather than peak memory usage. The precise results can also vary depending on the hardware and software used.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -1062,8 +1585,6 @@ cookieconsent.run({
     </div>
   </div>
 </footer>
-
-
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>

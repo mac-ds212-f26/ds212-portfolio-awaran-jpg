@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.25">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>Extra Sample 1 – COMP/STAT212 Portfolio</title>
+<title>Regression Imputation Experiment – COMP/STAT212 Portfolio</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -57,7 +54,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
-
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -82,8 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -109,9 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-<script type="text/javascript" charset="UTF-8">
+}</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -126,14 +119,34 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<style>html{ scroll-behavior: smooth; }</style>
-
-
-<link rel="stylesheet" href="../style/custom.css">
+</script><style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="../style/custom.css">
 </head>
-
 <body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -299,30 +312,22 @@ cookieconsent.run({
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample1.html"><span class="chapter-title">Extra Sample 1</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample1.html"><span class="chapter-title">Regression Imputation Experiment</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none">
-      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
-      </a>
+      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Arun Waran</a> 
         <div class="sidebar-tools-main">
@@ -342,7 +347,7 @@ cookieconsent.run({
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Welcome</span></a>
   </div>
@@ -355,8 +360,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
   </div>
@@ -367,7 +372,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -376,8 +381,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tt/hw01-tt.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Homework 01</span></a>
   </div>
@@ -398,7 +403,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
@@ -407,14 +412,14 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pcl/pcl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pre-Class Learning Summaries</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
@@ -423,8 +428,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../ica/ica-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ICA Sample 1</span></a>
   </div>
@@ -505,7 +510,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
@@ -514,39 +519,53 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Extra Sample 1</span></a>
+  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Regression Imputation Experiment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 2</span></a>
+  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Cost of Inefficient Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression Imputation Experiment</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#motivation" id="toc-motivation" class="nav-link active" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#generating-synthetic-data" id="toc-generating-synthetic-data" class="nav-link" data-scroll-target="#generating-synthetic-data">Generating Synthetic Data</a></li>
+  <li><a href="#introducing-missingness" id="toc-introducing-missingness" class="nav-link" data-scroll-target="#introducing-missingness">Introducing Missingness</a></li>
+  <li><a href="#regression-imputation" id="toc-regression-imputation" class="nav-link" data-scroll-target="#regression-imputation">Regression Imputation</a></li>
+  <li><a href="#comparing-the-datasets" id="toc-comparing-the-datasets" class="nav-link" data-scroll-target="#comparing-the-datasets">Comparing the Datasets</a></li>
+  <li><a href="#comparing-regression-estimates" id="toc-comparing-regression-estimates" class="nav-link" data-scroll-target="#comparing-regression-estimates">Comparing Regression Estimates</a></li>
+  <li><a href="#simulation-study" id="toc-simulation-study" class="nav-link" data-scroll-target="#simulation-study">Simulation Study</a></li>
+  <li><a href="#simulation-results" id="toc-simulation-results" class="nav-link" data-scroll-target="#simulation-results">Simulation Results</a></li>
+  <li><a href="#sampling-variability" id="toc-sampling-variability" class="nav-link" data-scroll-target="#sampling-variability">Sampling Variability</a></li>
+  <li><a href="#confidence-interval-coverage" id="toc-confidence-interval-coverage" class="nav-link" data-scroll-target="#confidence-interval-coverage">Confidence Interval Coverage</a></li>
+  </ul></nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample1.html"><span class="chapter-title">Extra Sample 1</span></a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Extra Sample 1</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../extra/extra-sample1.html">Extras</a></li><li class="breadcrumb-item"><a href="../extra/extra-sample1.html"><span class="chapter-title">Regression Imputation Experiment</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Regression Imputation Experiment</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -555,17 +574,575 @@ cookieconsent.run({
   
 
 
-</header>
-
-
-<p>Add content here</p>
+</header><section id="motivation" class="level2"><h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
+<p>In ICA 8, we explored approaches to handling missing data, which included regression imputation. It uses information from observed variables to predict missing values, allowing us to retain observations that would otherwise be excluded from an analysis. However, the resulting dataset contains a combination of observed and predicted values.</p>
+<p>I’d like to investigate whether treating predicted values as observed data can lead to misleading statistical conclusions. Specifically, can regression imputation preserve an estimated relationship between two variables while making us more confident in that estimate than we should be?</p>
+<p>To investigate this question, I generate synthetic data with a known relationship between two variables, introduce missingness, and compare the results obtained using complete-case analysis and regression imputation. I then extend this experiment through repeated simulations to evaluate the reliability of the resulting confidence intervals.</p>
+</section><section id="setup" class="level2"><h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="fu">set.seed</span>(<span class="dv">212</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="generating-synthetic-data" class="level2"><h2 class="anchored" data-anchor-id="generating-synthetic-data">Generating Synthetic Data</h2>
+<p>First, I generate a dataset for which the underlying relationship between the variables is known, with 200 observations of a predictor variable, <span class="math inline">\(X\)</span>, drawn from a standard normal distribution. I construct a response variable, <span class="math inline">\(Y\)</span>, according to the equation:</p>
+<p><span class="math display">\[
+Y = 5 + 2X + \varepsilon
+\]</span></p>
+<p>where <span class="math inline">\(\varepsilon\)</span> is an independent error term drawn from a standard normal distribution.</p>
+<p>The true slope of the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is therefore 2. By generating the data, I can compare the estimates obtained from different versions of the dataset against this known parameter.</p>
+<p>The data-generating process can be defined as a function so that it can be reused later in the analysis.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>generate_data <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">200</span>) {</span>
+<span id="cb2-2"><a href="#cb2-2"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb2-3"><a href="#cb2-3"></a>    <span class="at">x =</span> <span class="fu">rnorm</span>(n),</span>
+<span id="cb2-4"><a href="#cb2-4"></a>    <span class="at">y =</span> <span class="dv">5</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb2-5"><a href="#cb2-5"></a>  )</span>
+<span id="cb2-6"><a href="#cb2-6"></a>}</span>
+<span id="cb2-7"><a href="#cb2-7"></a></span>
+<span id="cb2-8"><a href="#cb2-8"></a>complete_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>I first examine the relationship between the two variables before introducing any missing values.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">ggplot</span>(complete_data, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb3-3"><a href="#cb3-3"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb3-5"><a href="#cb3-5"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb3-8"><a href="#cb3-8"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
+<span id="cb3-10"><a href="#cb3-10"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11"></a>    <span class="at">fill =</span> <span class="st">"gray"</span></span>
+<span id="cb3-12"><a href="#cb3-12"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-14"><a href="#cb3-14"></a>    <span class="at">title =</span> <span class="st">"The original relationship between X and Y"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15"></a>    <span class="at">subtitle =</span> <span class="st">"200 simulated observations"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16"></a>    <span class="at">x =</span> <span class="st">"Predictor (X)"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17"></a>    <span class="at">y =</span> <span class="st">"Response (Y)"</span></span>
+<span id="cb3-18"><a href="#cb3-18"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-19"><a href="#cb3-19"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="introducing-missingness" class="level2"><h2 class="anchored" data-anchor-id="introducing-missingness">Introducing Missingness</h2>
+<p>To investigate the consequences of regression imputation, I randomly remove 50% of the values of <span class="math inline">\(Y\)</span>, while retaining all values of <span class="math inline">\(X\)</span>. Since the probability of a value being removed does not depend on either variable, this represents missing completely at random (MCAR).</p>
+<p>I use this mechanism to isolate the consequences of regression imputation from potential bias introduced by the missingness mechanism itself.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>introduce_missingness <span class="ot">&lt;-</span> <span class="cf">function</span>(data, <span class="at">proportion =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb4-2"><a href="#cb4-2"></a>  missing_rows <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb4-3"><a href="#cb4-3"></a>    <span class="fu">seq_len</span>(<span class="fu">nrow</span>(data)),</span>
+<span id="cb4-4"><a href="#cb4-4"></a>    <span class="at">size =</span> <span class="fu">round</span>(<span class="fu">nrow</span>(data) <span class="sc">*</span> proportion)</span>
+<span id="cb4-5"><a href="#cb4-5"></a>  )</span>
+<span id="cb4-6"><a href="#cb4-6"></a></span>
+<span id="cb4-7"><a href="#cb4-7"></a>  data<span class="sc">$</span>y[missing_rows] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-8"><a href="#cb4-8"></a></span>
+<span id="cb4-9"><a href="#cb4-9"></a>  data</span>
+<span id="cb4-10"><a href="#cb4-10"></a>}</span>
+<span id="cb4-11"><a href="#cb4-11"></a></span>
+<span id="cb4-12"><a href="#cb4-12"></a>missing_data <span class="ot">&lt;-</span> <span class="fu">introduce_missingness</span>(complete_data)</span>
+<span id="cb4-13"><a href="#cb4-13"></a></span>
+<span id="cb4-14"><a href="#cb4-14"></a>missing_data <span class="sc">%&gt;%</span></span>
+<span id="cb4-15"><a href="#cb4-15"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb4-16"><a href="#cb4-16"></a>    <span class="at">observations =</span> <span class="fu">n</span>(),</span>
+<span id="cb4-17"><a href="#cb4-17"></a>    <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(y)),</span>
+<span id="cb4-18"><a href="#cb4-18"></a>    <span class="at">proportion_missing =</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(y))</span>
+<span id="cb4-19"><a href="#cb4-19"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  observations missing proportion_missing
+         &lt;int&gt;   &lt;int&gt;              &lt;dbl&gt;
+1          200     100                0.5</code></pre>
+</div>
+</div>
+</section><section id="regression-imputation" class="level2"><h2 class="anchored" data-anchor-id="regression-imputation">Regression Imputation</h2>
+<p>Using the observations for which both variables are available, I estimate a linear regression model predicting <span class="math inline">\(Y\)</span> from <span class="math inline">\(X\)</span>. I then use this model to predict the missing values of <span class="math inline">\(Y\)</span>.</p>
+<p>Unlike complete-case analysis, regression imputation allows all 200 rows to be retained. However, the predicted values do not contain the random variation present in the original observations.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>regression_impute <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb6-2"><a href="#cb6-2"></a>  model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> data)</span>
+<span id="cb6-3"><a href="#cb6-3"></a></span>
+<span id="cb6-4"><a href="#cb6-4"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb6-6"><a href="#cb6-6"></a>      <span class="at">imputed =</span> <span class="fu">is.na</span>(y),</span>
+<span id="cb6-7"><a href="#cb6-7"></a>      <span class="at">y =</span> <span class="fu">if_else</span>(</span>
+<span id="cb6-8"><a href="#cb6-8"></a>        imputed,</span>
+<span id="cb6-9"><a href="#cb6-9"></a>        <span class="fu">predict</span>(model, <span class="at">newdata =</span> data),</span>
+<span id="cb6-10"><a href="#cb6-10"></a>        y</span>
+<span id="cb6-11"><a href="#cb6-11"></a>      )</span>
+<span id="cb6-12"><a href="#cb6-12"></a>    )</span>
+<span id="cb6-13"><a href="#cb6-13"></a>}</span>
+<span id="cb6-14"><a href="#cb6-14"></a></span>
+<span id="cb6-15"><a href="#cb6-15"></a>imputed_data <span class="ot">&lt;-</span> <span class="fu">regression_impute</span>(missing_data)</span>
+<span id="cb6-16"><a href="#cb6-16"></a></span>
+<span id="cb6-17"><a href="#cb6-17"></a>imputed_data <span class="sc">%&gt;%</span></span>
+<span id="cb6-18"><a href="#cb6-18"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb6-19"><a href="#cb6-19"></a>    <span class="at">observations =</span> <span class="fu">n</span>(),</span>
+<span id="cb6-20"><a href="#cb6-20"></a>    <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(y)),</span>
+<span id="cb6-21"><a href="#cb6-21"></a>    <span class="at">imputed =</span> <span class="fu">sum</span>(imputed)</span>
+<span id="cb6-22"><a href="#cb6-22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  observations missing imputed
+         &lt;int&gt;   &lt;int&gt;   &lt;int&gt;
+1          200       0     100</code></pre>
+</div>
+</div>
+</section><section id="comparing-the-datasets" class="level2"><h2 class="anchored" data-anchor-id="comparing-the-datasets">Comparing the Datasets</h2>
+<p>I compare the original dataset, the remaining complete cases, and the dataset constructed through regression imputation. Here, I can examine how imputation changes the distribution of observations around the fitted regression line.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>comparison_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb8-2"><a href="#cb8-2"></a>  complete_data <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb8-4"><a href="#cb8-4"></a>      <span class="at">dataset =</span> <span class="st">"Original data"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5"></a>      <span class="at">imputed =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-6"><a href="#cb8-6"></a>    ),</span>
+<span id="cb8-7"><a href="#cb8-7"></a>  missing_data <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8"></a>    <span class="fu">drop_na</span>(y) <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb8-10"><a href="#cb8-10"></a>      <span class="at">dataset =</span> <span class="st">"Complete cases"</span>,</span>
+<span id="cb8-11"><a href="#cb8-11"></a>      <span class="at">imputed =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-12"><a href="#cb8-12"></a>    ),</span>
+<span id="cb8-13"><a href="#cb8-13"></a>  imputed_data <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a href="#cb8-14"></a>    <span class="fu">mutate</span>(<span class="at">dataset =</span> <span class="st">"Regression imputation"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb8-16"><a href="#cb8-16"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-17"><a href="#cb8-17"></a>    <span class="at">dataset =</span> <span class="fu">factor</span>(</span>
+<span id="cb8-18"><a href="#cb8-18"></a>      dataset,</span>
+<span id="cb8-19"><a href="#cb8-19"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb8-20"><a href="#cb8-20"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb8-21"><a href="#cb8-21"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb8-22"><a href="#cb8-22"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb8-23"><a href="#cb8-23"></a>      )</span>
+<span id="cb8-24"><a href="#cb8-24"></a>    ),</span>
+<span id="cb8-25"><a href="#cb8-25"></a>    <span class="at">status =</span> <span class="fu">if_else</span>(imputed, <span class="st">"Imputed"</span>, <span class="st">"Observed"</span>)</span>
+<span id="cb8-26"><a href="#cb8-26"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="fu">ggplot</span>(comparison_data, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb9-3"><a href="#cb9-3"></a>    <span class="fu">aes</span>(<span class="at">color =</span> status),</span>
+<span id="cb9-4"><a href="#cb9-4"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb9-5"><a href="#cb9-5"></a>    <span class="at">size =</span> <span class="fl">1.8</span></span>
+<span id="cb9-6"><a href="#cb9-6"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb9-8"><a href="#cb9-8"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
+<span id="cb9-10"><a href="#cb9-10"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb9-11"><a href="#cb9-11"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span></span>
+<span id="cb9-12"><a href="#cb9-12"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> dataset, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-14"><a href="#cb9-14"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb9-15"><a href="#cb9-15"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb9-16"><a href="#cb9-16"></a>      <span class="st">"Observed"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb9-17"><a href="#cb9-17"></a>      <span class="st">"Imputed"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb9-18"><a href="#cb9-18"></a>    ),</span>
+<span id="cb9-19"><a href="#cb9-19"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Observed"</span>, <span class="st">"Imputed"</span>)</span>
+<span id="cb9-20"><a href="#cb9-20"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-22"><a href="#cb9-22"></a>    <span class="at">title =</span> <span class="st">"Regression imputation understates residual variation"</span>,</span>
+<span id="cb9-23"><a href="#cb9-23"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing three versions of the same simulated dataset"</span>,</span>
+<span id="cb9-24"><a href="#cb9-24"></a>    <span class="at">x =</span> <span class="st">"Predictor (X)"</span>,</span>
+<span id="cb9-25"><a href="#cb9-25"></a>    <span class="at">y =</span> <span class="st">"Response (Y)"</span>,</span>
+<span id="cb9-26"><a href="#cb9-26"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb9-27"><a href="#cb9-27"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-28"><a href="#cb9-28"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-29"><a href="#cb9-29"></a>  <span class="fu">theme</span>(</span>
+<span id="cb9-30"><a href="#cb9-30"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb9-31"><a href="#cb9-31"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb9-32"><a href="#cb9-32"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb9-33"><a href="#cb9-33"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb9-34"><a href="#cb9-34"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample1_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="comparing-regression-estimates" class="level2"><h2 class="anchored" data-anchor-id="comparing-regression-estimates">Comparing Regression Estimates</h2>
+<p>Although regression imputation allows us to retain all 200 rows, it does not provide us with any additional observed values of <span class="math inline">\(Y\)</span>. To investigate the consequences of this, I compare the estimated slope, R-squared, standard error of the slope, and confidence interval across the three datasets.</p>
+<p>I define a function to extract these statistics from a regression model so that the same procedure can be repeated later in the simulation.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a>extract_estimates <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb10-2"><a href="#cb10-2"></a>  model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> data)</span>
+<span id="cb10-3"><a href="#cb10-3"></a>  model_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(model)</span>
+<span id="cb10-4"><a href="#cb10-4"></a>  interval <span class="ot">&lt;-</span> <span class="fu">confint</span>(model)[<span class="st">"x"</span>, ]</span>
+<span id="cb10-5"><a href="#cb10-5"></a></span>
+<span id="cb10-6"><a href="#cb10-6"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb10-7"><a href="#cb10-7"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(model)[[<span class="st">"x"</span>]],</span>
+<span id="cb10-8"><a href="#cb10-8"></a>    <span class="at">r_squared =</span> model_summary<span class="sc">$</span>r.squared,</span>
+<span id="cb10-9"><a href="#cb10-9"></a>    <span class="at">std_error =</span> model_summary<span class="sc">$</span>coefficients[<span class="st">"x"</span>, <span class="st">"Std. Error"</span>],</span>
+<span id="cb10-10"><a href="#cb10-10"></a>    <span class="at">lower =</span> interval[<span class="dv">1</span>],</span>
+<span id="cb10-11"><a href="#cb10-11"></a>    <span class="at">upper =</span> interval[<span class="dv">2</span>],</span>
+<span id="cb10-12"><a href="#cb10-12"></a>    <span class="at">interval_width =</span> upper <span class="sc">-</span> lower,</span>
+<span id="cb10-13"><a href="#cb10-13"></a>    <span class="at">coverage =</span> lower <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">&amp;</span> upper <span class="sc">&gt;=</span> <span class="dv">2</span></span>
+<span id="cb10-14"><a href="#cb10-14"></a>  )</span>
+<span id="cb10-15"><a href="#cb10-15"></a>}</span>
+<span id="cb10-16"><a href="#cb10-16"></a></span>
+<span id="cb10-17"><a href="#cb10-17"></a>comparison_estimates <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb10-18"><a href="#cb10-18"></a>  <span class="st">"Original data"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(complete_data),</span>
+<span id="cb10-19"><a href="#cb10-19"></a>  <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(missing_data),</span>
+<span id="cb10-20"><a href="#cb10-20"></a>  <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(imputed_data),</span>
+<span id="cb10-21"><a href="#cb10-21"></a>  <span class="at">.id =</span> <span class="st">"method"</span></span>
+<span id="cb10-22"><a href="#cb10-22"></a>)</span>
+<span id="cb10-23"><a href="#cb10-23"></a></span>
+<span id="cb10-24"><a href="#cb10-24"></a>comparison_estimates <span class="sc">%&gt;%</span></span>
+<span id="cb10-25"><a href="#cb10-25"></a>  <span class="fu">select</span>(<span class="sc">-</span>coverage) <span class="sc">%&gt;%</span></span>
+<span id="cb10-26"><a href="#cb10-26"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb10-27"><a href="#cb10-27"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 8%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">method</th>
+<th style="text-align: right;">slope</th>
+<th style="text-align: right;">r_squared</th>
+<th style="text-align: right;">std_error</th>
+<th style="text-align: right;">lower</th>
+<th style="text-align: right;">upper</th>
+<th style="text-align: right;">interval_width</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original data</td>
+<td style="text-align: right;">1.988</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">1.834</td>
+<td style="text-align: right;">2.141</td>
+<td style="text-align: right;">0.307</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Complete cases</td>
+<td style="text-align: right;">1.978</td>
+<td style="text-align: right;">0.786</td>
+<td style="text-align: right;">0.104</td>
+<td style="text-align: right;">1.770</td>
+<td style="text-align: right;">2.185</td>
+<td style="text-align: right;">0.414</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regression imputation</td>
+<td style="text-align: right;">1.978</td>
+<td style="text-align: right;">0.873</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">1.872</td>
+<td style="text-align: right;">2.083</td>
+<td style="text-align: right;">0.211</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The estimated slope is identical when using complete-case analysis and regression imputation. However, the R-squared increases from 0.786 to 0.873, while the standard error of the slope decreases by approximately 48%. The confidence interval is also narrower than that obtained using the original dataset.</p>
+<p>Since the imputed values lie directly on the regression line estimated using the complete cases, their inclusion does not change the estimated slope. I can verify this by comparing the two estimates.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="fu">near</span>(</span>
+<span id="cb11-2"><a href="#cb11-2"></a>  comparison_estimates<span class="sc">$</span>slope[<span class="dv">2</span>],</span>
+<span id="cb11-3"><a href="#cb11-3"></a>  comparison_estimates<span class="sc">$</span>slope[<span class="dv">3</span>]</span>
+<span id="cb11-4"><a href="#cb11-4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>These results show how regression imputation can preserve an estimated relationship between two variables while understating the uncertainty surrounding that relationship. However, these results are based on a single simulated dataset.</p>
+</section><section id="simulation-study" class="level2"><h2 class="anchored" data-anchor-id="simulation-study">Simulation Study</h2>
+<p>To investigate whether these results hold across different samples, I repeat the experiment 500 times. Each repetition generates a new dataset of 200 observations, then randomly removes half of the response values and performs regression imputation.</p>
+<p>I am especially interested in the coverage of the confidence intervals. If a method produces well-calibrated 95% confidence intervals, approximately 95% of the intervals should contain the true population slope across repeated samples.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>run_simulation <span class="ot">&lt;-</span> <span class="cf">function</span>(iteration) {</span>
+<span id="cb13-2"><a href="#cb13-2"></a>  original <span class="ot">&lt;-</span> <span class="fu">generate_data</span>()</span>
+<span id="cb13-3"><a href="#cb13-3"></a>  missing <span class="ot">&lt;-</span> <span class="fu">introduce_missingness</span>(original)</span>
+<span id="cb13-4"><a href="#cb13-4"></a>  imputed <span class="ot">&lt;-</span> <span class="fu">regression_impute</span>(missing)</span>
+<span id="cb13-5"><a href="#cb13-5"></a></span>
+<span id="cb13-6"><a href="#cb13-6"></a>  <span class="fu">bind_rows</span>(</span>
+<span id="cb13-7"><a href="#cb13-7"></a>    <span class="st">"Original data"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(original),</span>
+<span id="cb13-8"><a href="#cb13-8"></a>    <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(missing),</span>
+<span id="cb13-9"><a href="#cb13-9"></a>    <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(imputed),</span>
+<span id="cb13-10"><a href="#cb13-10"></a>    <span class="at">.id =</span> <span class="st">"method"</span></span>
+<span id="cb13-11"><a href="#cb13-11"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-12"><a href="#cb13-12"></a>    <span class="fu">mutate</span>(<span class="at">iteration =</span> iteration)</span>
+<span id="cb13-13"><a href="#cb13-13"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>I first test the function using a single iteration.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="fu">run_simulation</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 9
+  method slope r_squared std_error lower upper interval_width coverage iteration
+  &lt;chr&gt;  &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt; &lt;lgl&gt;        &lt;dbl&gt;
+1 Origi…  2.03     0.841    0.0627  1.91  2.16          0.247 TRUE             1
+2 Compl…  2.04     0.835    0.0918  1.86  2.23          0.364 TRUE             1
+3 Regre…  2.04     0.904    0.0472  1.95  2.14          0.186 TRUE             1</code></pre>
+</div>
+</div>
+<p>Having established that the function returns the desired output, I use <code>map()</code> to repeat the experiment 500 times and <code>bind_rows()</code> to combine the results into a single data frame.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="fu">set.seed</span>(<span class="dv">212</span>)</span>
+<span id="cb16-2"><a href="#cb16-2"></a></span>
+<span id="cb16-3"><a href="#cb16-3"></a>simulation_results <span class="ot">&lt;-</span> <span class="fu">map</span>(</span>
+<span id="cb16-4"><a href="#cb16-4"></a>  <span class="dv">1</span><span class="sc">:</span><span class="dv">500</span>,</span>
+<span id="cb16-5"><a href="#cb16-5"></a>  run_simulation</span>
+<span id="cb16-6"><a href="#cb16-6"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7"></a>  <span class="fu">bind_rows</span>()</span>
+<span id="cb16-8"><a href="#cb16-8"></a></span>
+<span id="cb16-9"><a href="#cb16-9"></a><span class="fu">dim</span>(simulation_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 1500    9</code></pre>
+</div>
+</div>
+</section><section id="simulation-results" class="level2"><h2 class="anchored" data-anchor-id="simulation-results">Simulation Results</h2>
+<p>For each method, I calculate the average estimated slope, R-squared, standard error, and confidence interval width. I also calculate the proportion of confidence intervals that contain the true population slope.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>simulation_summary <span class="ot">&lt;-</span> simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2"></a>  <span class="fu">group_by</span>(method) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb18-4"><a href="#cb18-4"></a>    <span class="at">mean_slope =</span> <span class="fu">mean</span>(slope),</span>
+<span id="cb18-5"><a href="#cb18-5"></a>    <span class="at">mean_r_squared =</span> <span class="fu">mean</span>(r_squared),</span>
+<span id="cb18-6"><a href="#cb18-6"></a>    <span class="at">mean_std_error =</span> <span class="fu">mean</span>(std_error),</span>
+<span id="cb18-7"><a href="#cb18-7"></a>    <span class="at">mean_interval_width =</span> <span class="fu">mean</span>(interval_width),</span>
+<span id="cb18-8"><a href="#cb18-8"></a>    <span class="at">coverage_rate =</span> <span class="fu">mean</span>(coverage),</span>
+<span id="cb18-9"><a href="#cb18-9"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb18-10"><a href="#cb18-10"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb18-11"><a href="#cb18-11"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-12"><a href="#cb18-12"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb18-13"><a href="#cb18-13"></a>      method,</span>
+<span id="cb18-14"><a href="#cb18-14"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb18-15"><a href="#cb18-15"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb18-16"><a href="#cb18-16"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb18-17"><a href="#cb18-17"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb18-18"><a href="#cb18-18"></a>      )</span>
+<span id="cb18-19"><a href="#cb18-19"></a>    )</span>
+<span id="cb18-20"><a href="#cb18-20"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb18-21"><a href="#cb18-21"></a>  <span class="fu">arrange</span>(method)</span>
+<span id="cb18-22"><a href="#cb18-22"></a></span>
+<span id="cb18-23"><a href="#cb18-23"></a>simulation_summary <span class="sc">%&gt;%</span></span>
+<span id="cb18-24"><a href="#cb18-24"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb18-25"><a href="#cb18-25"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb18-26"><a href="#cb18-26"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb18-27"><a href="#cb18-27"></a>      <span class="st">"Method"</span>,</span>
+<span id="cb18-28"><a href="#cb18-28"></a>      <span class="st">"Slope"</span>,</span>
+<span id="cb18-29"><a href="#cb18-29"></a>      <span class="st">"R-squared"</span>,</span>
+<span id="cb18-30"><a href="#cb18-30"></a>      <span class="st">"SE"</span>,</span>
+<span id="cb18-31"><a href="#cb18-31"></a>      <span class="st">"CI width"</span>,</span>
+<span id="cb18-32"><a href="#cb18-32"></a>      <span class="st">"Coverage"</span></span>
+<span id="cb18-33"><a href="#cb18-33"></a>    )</span>
+<span id="cb18-34"><a href="#cb18-34"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Slope</th>
+<th style="text-align: right;">R-squared</th>
+<th style="text-align: right;">SE</th>
+<th style="text-align: right;">CI width</th>
+<th style="text-align: right;">Coverage</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original data</td>
+<td style="text-align: right;">1.999</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.279</td>
+<td style="text-align: right;">0.942</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Complete cases</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">0.802</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.397</td>
+<td style="text-align: right;">0.956</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regression imputation</td>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">0.890</td>
+<td style="text-align: right;">0.050</td>
+<td style="text-align: right;">0.196</td>
+<td style="text-align: right;">0.646</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section><section id="sampling-variability" class="level2"><h2 class="anchored" data-anchor-id="sampling-variability">Sampling Variability</h2>
+<p>Across the 500 simulations, the average estimated slope is approximately 2 for all three methods. However, regression imputation reduces the average standard error by approximately 50% relative to complete-case analysis. To investigate whether this corresponds to a reduction in actual sampling variability, I compare the distributions of the estimated slopes.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb19-3"><a href="#cb19-3"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb19-4"><a href="#cb19-4"></a>      method,</span>
+<span id="cb19-5"><a href="#cb19-5"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb19-6"><a href="#cb19-6"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb19-7"><a href="#cb19-7"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb19-8"><a href="#cb19-8"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb19-9"><a href="#cb19-9"></a>      )</span>
+<span id="cb19-10"><a href="#cb19-10"></a>    )</span>
+<span id="cb19-11"><a href="#cb19-11"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb19-12"><a href="#cb19-12"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> slope, <span class="at">fill =</span> method)) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb19-14"><a href="#cb19-14"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb19-15"><a href="#cb19-15"></a>    <span class="at">xintercept =</span> <span class="dv">2</span>,</span>
+<span id="cb19-16"><a href="#cb19-16"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb19-17"><a href="#cb19-17"></a>    <span class="at">color =</span> <span class="st">"gray30"</span></span>
+<span id="cb19-18"><a href="#cb19-18"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-19"><a href="#cb19-19"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> method, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-20"><a href="#cb19-20"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb19-21"><a href="#cb19-21"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb19-22"><a href="#cb19-22"></a>      <span class="st">"Original data"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb19-23"><a href="#cb19-23"></a>      <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb19-24"><a href="#cb19-24"></a>      <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb19-25"><a href="#cb19-25"></a>    )</span>
+<span id="cb19-26"><a href="#cb19-26"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-27"><a href="#cb19-27"></a>  <span class="fu">labs</span>(</span>
+<span id="cb19-28"><a href="#cb19-28"></a>    <span class="at">title =</span> <span class="st">"Distribution of estimated slopes across 500 simulations"</span>,</span>
+<span id="cb19-29"><a href="#cb19-29"></a>    <span class="at">x =</span> <span class="st">"Estimated slope"</span>,</span>
+<span id="cb19-30"><a href="#cb19-30"></a>    <span class="at">y =</span> <span class="st">"Density"</span>,</span>
+<span id="cb19-31"><a href="#cb19-31"></a>    <span class="at">caption =</span> <span class="st">"Dashed line indicates the true population slope."</span></span>
+<span id="cb19-32"><a href="#cb19-32"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-33"><a href="#cb19-33"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb19-34"><a href="#cb19-34"></a>  <span class="fu">theme</span>(</span>
+<span id="cb19-35"><a href="#cb19-35"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb19-36"><a href="#cb19-36"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb19-37"><a href="#cb19-37"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb19-38"><a href="#cb19-38"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb19-39"><a href="#cb19-39"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample1_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I also compare the empirical standard deviation of the estimated slopes with the average standard error reported by the regression models.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a>simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2"></a>  <span class="fu">group_by</span>(method) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb20-4"><a href="#cb20-4"></a>    <span class="at">empirical_sd =</span> <span class="fu">sd</span>(slope),</span>
+<span id="cb20-5"><a href="#cb20-5"></a>    <span class="at">mean_std_error =</span> <span class="fu">mean</span>(std_error),</span>
+<span id="cb20-6"><a href="#cb20-6"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb20-7"><a href="#cb20-7"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb20-8"><a href="#cb20-8"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb20-9"><a href="#cb20-9"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb20-10"><a href="#cb20-10"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb20-11"><a href="#cb20-11"></a>      <span class="st">"Method"</span>,</span>
+<span id="cb20-12"><a href="#cb20-12"></a>      <span class="st">"Empirical SD"</span>,</span>
+<span id="cb20-13"><a href="#cb20-13"></a>      <span class="st">"Mean SE"</span></span>
+<span id="cb20-14"><a href="#cb20-14"></a>    )</span>
+<span id="cb20-15"><a href="#cb20-15"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Empirical SD</th>
+<th style="text-align: right;">Mean SE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Complete cases</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Original data</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Regression imputation</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.050</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The distributions of the estimated slopes in both cases are identical. We see that regression imputation does not reduce the actual sampling variability of the estimated slope in this experiment, despite producing smaller standard errors.</p>
+</section><section id="confidence-interval-coverage" class="level2"><h2 class="anchored" data-anchor-id="confidence-interval-coverage">Confidence Interval Coverage</h2>
+<p>Given the discrepancy between the actual sampling variability and the estimated standard errors, I examine how frequently the confidence intervals contain the true population slope.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>simulation_summary <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb21-3"><a href="#cb21-3"></a>    <span class="at">x =</span> coverage_rate,</span>
+<span id="cb21-4"><a href="#cb21-4"></a>    <span class="at">y =</span> <span class="fu">fct_rev</span>(method),</span>
+<span id="cb21-5"><a href="#cb21-5"></a>    <span class="at">fill =</span> method</span>
+<span id="cb21-6"><a href="#cb21-6"></a>  )) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb21-9"><a href="#cb21-9"></a>    <span class="at">xintercept =</span> <span class="fl">0.95</span>,</span>
+<span id="cb21-10"><a href="#cb21-10"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb21-11"><a href="#cb21-11"></a>    <span class="at">color =</span> <span class="st">"gray30"</span></span>
+<span id="cb21-12"><a href="#cb21-12"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-13"><a href="#cb21-13"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb21-14"><a href="#cb21-14"></a>    <span class="fu">aes</span>(</span>
+<span id="cb21-15"><a href="#cb21-15"></a>      <span class="at">label =</span> scales<span class="sc">::</span><span class="fu">percent</span>(</span>
+<span id="cb21-16"><a href="#cb21-16"></a>        coverage_rate,</span>
+<span id="cb21-17"><a href="#cb21-17"></a>        <span class="at">accuracy =</span> <span class="fl">0.1</span></span>
+<span id="cb21-18"><a href="#cb21-18"></a>      )</span>
+<span id="cb21-19"><a href="#cb21-19"></a>    ),</span>
+<span id="cb21-20"><a href="#cb21-20"></a>    <span class="at">hjust =</span> <span class="fl">1.15</span>,</span>
+<span id="cb21-21"><a href="#cb21-21"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb21-22"><a href="#cb21-22"></a>    <span class="at">fontface =</span> <span class="st">"bold"</span></span>
+<span id="cb21-23"><a href="#cb21-23"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-24"><a href="#cb21-24"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb21-25"><a href="#cb21-25"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb21-26"><a href="#cb21-26"></a>      <span class="st">"Original data"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb21-27"><a href="#cb21-27"></a>      <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb21-28"><a href="#cb21-28"></a>      <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb21-29"><a href="#cb21-29"></a>    )</span>
+<span id="cb21-30"><a href="#cb21-30"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-31"><a href="#cb21-31"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb21-32"><a href="#cb21-32"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(),</span>
+<span id="cb21-33"><a href="#cb21-33"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb21-34"><a href="#cb21-34"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-35"><a href="#cb21-35"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-36"><a href="#cb21-36"></a>    <span class="at">title =</span> <span class="st">"Empirical coverage of confidence intervals across the simulations"</span>,</span>
+<span id="cb21-37"><a href="#cb21-37"></a>    <span class="at">x =</span> <span class="st">"Proportion of intervals containing the true slope"</span>,</span>
+<span id="cb21-38"><a href="#cb21-38"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-39"><a href="#cb21-39"></a>    <span class="at">caption =</span> <span class="st">"Dashed line indicates 95% coverage."</span></span>
+<span id="cb21-40"><a href="#cb21-40"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-41"><a href="#cb21-41"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb21-42"><a href="#cb21-42"></a>  <span class="fu">theme</span>(</span>
+<span id="cb21-43"><a href="#cb21-43"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb21-44"><a href="#cb21-44"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb21-45"><a href="#cb21-45"></a>    <span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb21-46"><a href="#cb21-46"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb21-47"><a href="#cb21-47"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="extra-sample1_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>While the confidence intervals obtained using the original data and complete-case analysis contain the true slope in 94.2% and 95.6% of the simulations, respectively, those obtained following regression imputation do so in only 64.6% of the simulations.</p>
+<p>Since the imputed values are generated using the regression model estimated from the complete cases, they do not provide independent information about the relationship between the variables. Treating them as observed values still produces narrower confidence intervals. So, even when regression imputation preserves the estimated slope, it can give us misleading information about the precision of that estimate.</p>
 
 
 <!-- -->
 
-
-</main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1033,28 +1610,505 @@ cookieconsent.run({
       }
     }
   });
-  </script>
-<nav class="page-navigation column-page-right">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
       <a href="../ica/18-interactive-viz.html" class="pagination-link" aria-label="18 Interactive Viz">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">18 Interactive Viz</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../extra/extra-sample2.html" class="pagination-link" aria-label="Extra Sample 2">
-        <span class="nav-page-text"><span class="chapter-title">Extra Sample 2</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../extra/extra-sample2.html" class="pagination-link" aria-label="The Cost of Inefficient Code">
+        <span class="nav-page-text"><span class="chapter-title">The Cost of Inefficient Code</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="an">title:</span><span class="co"> "Extra Sample 1"</span></span>
-<span id="cb1-3"><a href="#cb1-3"></a><span class="co">---</span></span>
-<span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a>Add content here</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1"></a><span class="co">---</span></span>
+<span id="cb22-2"><a href="#cb22-2"></a><span class="an">title:</span><span class="co"> "Regression Imputation Experiment"</span></span>
+<span id="cb22-3"><a href="#cb22-3"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb22-4"><a href="#cb22-4"></a><span class="an">execute:</span></span>
+<span id="cb22-5"><a href="#cb22-5"></a><span class="co">  warning: false</span></span>
+<span id="cb22-6"><a href="#cb22-6"></a><span class="co">  message: false</span></span>
+<span id="cb22-7"><a href="#cb22-7"></a><span class="co">  echo: true</span></span>
+<span id="cb22-8"><a href="#cb22-8"></a><span class="co">---</span></span>
+<span id="cb22-9"><a href="#cb22-9"></a></span>
+<span id="cb22-10"><a href="#cb22-10"></a><span class="fu">## Motivation</span></span>
+<span id="cb22-11"><a href="#cb22-11"></a></span>
+<span id="cb22-12"><a href="#cb22-12"></a>In ICA 8, we explored approaches to handling missing data, which included regression imputation. It uses information from observed variables to predict missing values, allowing us to retain observations that would otherwise be excluded from an analysis. However, the resulting dataset contains a combination of observed and predicted values.</span>
+<span id="cb22-13"><a href="#cb22-13"></a></span>
+<span id="cb22-14"><a href="#cb22-14"></a>I'd like to investigate whether treating predicted values as observed data can lead to misleading statistical conclusions. Specifically, can regression imputation preserve an estimated relationship between two variables while making us more confident in that estimate than we should be?</span>
+<span id="cb22-15"><a href="#cb22-15"></a></span>
+<span id="cb22-16"><a href="#cb22-16"></a>To investigate this question, I generate synthetic data with a known relationship between two variables, introduce missingness, and compare the results obtained using complete-case analysis and regression imputation. I then extend this experiment through repeated simulations to evaluate the reliability of the resulting confidence intervals.</span>
+<span id="cb22-17"><a href="#cb22-17"></a></span>
+<span id="cb22-18"><a href="#cb22-18"></a><span class="fu">## Setup</span></span>
+<span id="cb22-19"><a href="#cb22-19"></a></span>
+<span id="cb22-22"><a href="#cb22-22"></a><span class="in">```{r}</span></span>
+<span id="cb22-23"><a href="#cb22-23"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb22-24"><a href="#cb22-24"></a></span>
+<span id="cb22-25"><a href="#cb22-25"></a><span class="fu">set.seed</span>(<span class="dv">212</span>)</span>
+<span id="cb22-26"><a href="#cb22-26"></a></span>
+<span id="cb22-27"><a href="#cb22-27"></a><span class="in">```</span></span>
+<span id="cb22-28"><a href="#cb22-28"></a></span>
+<span id="cb22-29"><a href="#cb22-29"></a><span class="fu">## Generating Synthetic Data</span></span>
+<span id="cb22-30"><a href="#cb22-30"></a></span>
+<span id="cb22-31"><a href="#cb22-31"></a>First, I generate a dataset for which the underlying relationship between the variables is known, with 200 observations of a predictor variable, $X$, drawn from a standard normal distribution. I construct a response variable, $Y$, according to the equation:</span>
+<span id="cb22-32"><a href="#cb22-32"></a></span>
+<span id="cb22-33"><a href="#cb22-33"></a>$$</span>
+<span id="cb22-34"><a href="#cb22-34"></a>Y = 5 + 2X + \varepsilon</span>
+<span id="cb22-35"><a href="#cb22-35"></a>$$</span>
+<span id="cb22-36"><a href="#cb22-36"></a></span>
+<span id="cb22-37"><a href="#cb22-37"></a>where $\varepsilon$ is an independent error term drawn from a standard normal distribution.</span>
+<span id="cb22-38"><a href="#cb22-38"></a></span>
+<span id="cb22-39"><a href="#cb22-39"></a>The true slope of the relationship between $X$ and $Y$ is therefore 2. By generating the data, I can compare the estimates obtained from different versions of the dataset against this known parameter.</span>
+<span id="cb22-40"><a href="#cb22-40"></a></span>
+<span id="cb22-41"><a href="#cb22-41"></a>The data-generating process can be defined as a function so that it can be reused later in the analysis.</span>
+<span id="cb22-42"><a href="#cb22-42"></a></span>
+<span id="cb22-43"><a href="#cb22-43"></a></span>
+<span id="cb22-46"><a href="#cb22-46"></a><span class="in">```{r}</span></span>
+<span id="cb22-47"><a href="#cb22-47"></a>generate_data <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">200</span>) {</span>
+<span id="cb22-48"><a href="#cb22-48"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb22-49"><a href="#cb22-49"></a>    <span class="at">x =</span> <span class="fu">rnorm</span>(n),</span>
+<span id="cb22-50"><a href="#cb22-50"></a>    <span class="at">y =</span> <span class="dv">5</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb22-51"><a href="#cb22-51"></a>  )</span>
+<span id="cb22-52"><a href="#cb22-52"></a>}</span>
+<span id="cb22-53"><a href="#cb22-53"></a></span>
+<span id="cb22-54"><a href="#cb22-54"></a>complete_data <span class="ot">&lt;-</span> <span class="fu">generate_data</span>()</span>
+<span id="cb22-55"><a href="#cb22-55"></a></span>
+<span id="cb22-56"><a href="#cb22-56"></a><span class="in">```</span></span>
+<span id="cb22-57"><a href="#cb22-57"></a></span>
+<span id="cb22-58"><a href="#cb22-58"></a>I first examine the relationship between the two variables before introducing any missing values.</span>
+<span id="cb22-59"><a href="#cb22-59"></a></span>
+<span id="cb22-62"><a href="#cb22-62"></a><span class="in">```{r}</span></span>
+<span id="cb22-63"><a href="#cb22-63"></a><span class="co">#| fig-width: 7</span></span>
+<span id="cb22-64"><a href="#cb22-64"></a><span class="co">#| fig-height: 4.5</span></span>
+<span id="cb22-65"><a href="#cb22-65"></a></span>
+<span id="cb22-66"><a href="#cb22-66"></a><span class="fu">ggplot</span>(complete_data, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb22-67"><a href="#cb22-67"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb22-68"><a href="#cb22-68"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-69"><a href="#cb22-69"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb22-70"><a href="#cb22-70"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
+<span id="cb22-71"><a href="#cb22-71"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-72"><a href="#cb22-72"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb22-73"><a href="#cb22-73"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb22-74"><a href="#cb22-74"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
+<span id="cb22-75"><a href="#cb22-75"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb22-76"><a href="#cb22-76"></a>    <span class="at">fill =</span> <span class="st">"gray"</span></span>
+<span id="cb22-77"><a href="#cb22-77"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-78"><a href="#cb22-78"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-79"><a href="#cb22-79"></a>    <span class="at">title =</span> <span class="st">"The original relationship between X and Y"</span>,</span>
+<span id="cb22-80"><a href="#cb22-80"></a>    <span class="at">subtitle =</span> <span class="st">"200 simulated observations"</span>,</span>
+<span id="cb22-81"><a href="#cb22-81"></a>    <span class="at">x =</span> <span class="st">"Predictor (X)"</span>,</span>
+<span id="cb22-82"><a href="#cb22-82"></a>    <span class="at">y =</span> <span class="st">"Response (Y)"</span></span>
+<span id="cb22-83"><a href="#cb22-83"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-84"><a href="#cb22-84"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb22-85"><a href="#cb22-85"></a></span>
+<span id="cb22-86"><a href="#cb22-86"></a><span class="in">```</span></span>
+<span id="cb22-87"><a href="#cb22-87"></a></span>
+<span id="cb22-88"><a href="#cb22-88"></a><span class="fu">## Introducing Missingness</span></span>
+<span id="cb22-89"><a href="#cb22-89"></a></span>
+<span id="cb22-90"><a href="#cb22-90"></a>To investigate the consequences of regression imputation, I randomly remove 50% of the values of $Y$, while retaining all values of $X$. Since the probability of a value being removed does not depend on either variable, this represents missing completely at random (MCAR).</span>
+<span id="cb22-91"><a href="#cb22-91"></a></span>
+<span id="cb22-92"><a href="#cb22-92"></a>I use this mechanism to isolate the consequences of regression imputation from potential bias introduced by the missingness mechanism itself.</span>
+<span id="cb22-93"><a href="#cb22-93"></a></span>
+<span id="cb22-96"><a href="#cb22-96"></a><span class="in">```{r}</span></span>
+<span id="cb22-97"><a href="#cb22-97"></a>introduce_missingness <span class="ot">&lt;-</span> <span class="cf">function</span>(data, <span class="at">proportion =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb22-98"><a href="#cb22-98"></a>  missing_rows <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb22-99"><a href="#cb22-99"></a>    <span class="fu">seq_len</span>(<span class="fu">nrow</span>(data)),</span>
+<span id="cb22-100"><a href="#cb22-100"></a>    <span class="at">size =</span> <span class="fu">round</span>(<span class="fu">nrow</span>(data) <span class="sc">*</span> proportion)</span>
+<span id="cb22-101"><a href="#cb22-101"></a>  )</span>
+<span id="cb22-102"><a href="#cb22-102"></a></span>
+<span id="cb22-103"><a href="#cb22-103"></a>  data<span class="sc">$</span>y[missing_rows] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb22-104"><a href="#cb22-104"></a></span>
+<span id="cb22-105"><a href="#cb22-105"></a>  data</span>
+<span id="cb22-106"><a href="#cb22-106"></a>}</span>
+<span id="cb22-107"><a href="#cb22-107"></a></span>
+<span id="cb22-108"><a href="#cb22-108"></a>missing_data <span class="ot">&lt;-</span> <span class="fu">introduce_missingness</span>(complete_data)</span>
+<span id="cb22-109"><a href="#cb22-109"></a></span>
+<span id="cb22-110"><a href="#cb22-110"></a>missing_data <span class="sc">%&gt;%</span></span>
+<span id="cb22-111"><a href="#cb22-111"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb22-112"><a href="#cb22-112"></a>    <span class="at">observations =</span> <span class="fu">n</span>(),</span>
+<span id="cb22-113"><a href="#cb22-113"></a>    <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(y)),</span>
+<span id="cb22-114"><a href="#cb22-114"></a>    <span class="at">proportion_missing =</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(y))</span>
+<span id="cb22-115"><a href="#cb22-115"></a>  )</span>
+<span id="cb22-116"><a href="#cb22-116"></a></span>
+<span id="cb22-117"><a href="#cb22-117"></a><span class="in">```</span></span>
+<span id="cb22-118"><a href="#cb22-118"></a></span>
+<span id="cb22-119"><a href="#cb22-119"></a><span class="fu">## Regression Imputation</span></span>
+<span id="cb22-120"><a href="#cb22-120"></a></span>
+<span id="cb22-121"><a href="#cb22-121"></a>Using the observations for which both variables are available, I estimate a linear regression model predicting $Y$ from $X$. I then use this model to predict the missing values of $Y$.</span>
+<span id="cb22-122"><a href="#cb22-122"></a></span>
+<span id="cb22-123"><a href="#cb22-123"></a>Unlike complete-case analysis, regression imputation allows all 200 rows to be retained. However, the predicted values do not contain the random variation present in the original observations.</span>
+<span id="cb22-124"><a href="#cb22-124"></a></span>
+<span id="cb22-127"><a href="#cb22-127"></a><span class="in">```{r}</span></span>
+<span id="cb22-128"><a href="#cb22-128"></a>regression_impute <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb22-129"><a href="#cb22-129"></a>  model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> data)</span>
+<span id="cb22-130"><a href="#cb22-130"></a></span>
+<span id="cb22-131"><a href="#cb22-131"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb22-132"><a href="#cb22-132"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb22-133"><a href="#cb22-133"></a>      <span class="at">imputed =</span> <span class="fu">is.na</span>(y),</span>
+<span id="cb22-134"><a href="#cb22-134"></a>      <span class="at">y =</span> <span class="fu">if_else</span>(</span>
+<span id="cb22-135"><a href="#cb22-135"></a>        imputed,</span>
+<span id="cb22-136"><a href="#cb22-136"></a>        <span class="fu">predict</span>(model, <span class="at">newdata =</span> data),</span>
+<span id="cb22-137"><a href="#cb22-137"></a>        y</span>
+<span id="cb22-138"><a href="#cb22-138"></a>      )</span>
+<span id="cb22-139"><a href="#cb22-139"></a>    )</span>
+<span id="cb22-140"><a href="#cb22-140"></a>}</span>
+<span id="cb22-141"><a href="#cb22-141"></a></span>
+<span id="cb22-142"><a href="#cb22-142"></a>imputed_data <span class="ot">&lt;-</span> <span class="fu">regression_impute</span>(missing_data)</span>
+<span id="cb22-143"><a href="#cb22-143"></a></span>
+<span id="cb22-144"><a href="#cb22-144"></a>imputed_data <span class="sc">%&gt;%</span></span>
+<span id="cb22-145"><a href="#cb22-145"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb22-146"><a href="#cb22-146"></a>    <span class="at">observations =</span> <span class="fu">n</span>(),</span>
+<span id="cb22-147"><a href="#cb22-147"></a>    <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(y)),</span>
+<span id="cb22-148"><a href="#cb22-148"></a>    <span class="at">imputed =</span> <span class="fu">sum</span>(imputed)</span>
+<span id="cb22-149"><a href="#cb22-149"></a>  )</span>
+<span id="cb22-150"><a href="#cb22-150"></a></span>
+<span id="cb22-151"><a href="#cb22-151"></a><span class="in">```</span></span>
+<span id="cb22-152"><a href="#cb22-152"></a></span>
+<span id="cb22-153"><a href="#cb22-153"></a><span class="fu">## Comparing the Datasets</span></span>
+<span id="cb22-154"><a href="#cb22-154"></a></span>
+<span id="cb22-155"><a href="#cb22-155"></a>I compare the original dataset, the remaining complete cases, and the dataset constructed through regression imputation. Here, I can examine how imputation changes the distribution of observations around the fitted regression line.</span>
+<span id="cb22-156"><a href="#cb22-156"></a></span>
+<span id="cb22-159"><a href="#cb22-159"></a><span class="in">```{r}</span></span>
+<span id="cb22-160"><a href="#cb22-160"></a>comparison_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb22-161"><a href="#cb22-161"></a>  complete_data <span class="sc">|&gt;</span></span>
+<span id="cb22-162"><a href="#cb22-162"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb22-163"><a href="#cb22-163"></a>      <span class="at">dataset =</span> <span class="st">"Original data"</span>,</span>
+<span id="cb22-164"><a href="#cb22-164"></a>      <span class="at">imputed =</span> <span class="cn">FALSE</span></span>
+<span id="cb22-165"><a href="#cb22-165"></a>    ),</span>
+<span id="cb22-166"><a href="#cb22-166"></a>  missing_data <span class="sc">|&gt;</span></span>
+<span id="cb22-167"><a href="#cb22-167"></a>    <span class="fu">drop_na</span>(y) <span class="sc">|&gt;</span></span>
+<span id="cb22-168"><a href="#cb22-168"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb22-169"><a href="#cb22-169"></a>      <span class="at">dataset =</span> <span class="st">"Complete cases"</span>,</span>
+<span id="cb22-170"><a href="#cb22-170"></a>      <span class="at">imputed =</span> <span class="cn">FALSE</span></span>
+<span id="cb22-171"><a href="#cb22-171"></a>    ),</span>
+<span id="cb22-172"><a href="#cb22-172"></a>  imputed_data <span class="sc">|&gt;</span></span>
+<span id="cb22-173"><a href="#cb22-173"></a>    <span class="fu">mutate</span>(<span class="at">dataset =</span> <span class="st">"Regression imputation"</span>)</span>
+<span id="cb22-174"><a href="#cb22-174"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb22-175"><a href="#cb22-175"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb22-176"><a href="#cb22-176"></a>    <span class="at">dataset =</span> <span class="fu">factor</span>(</span>
+<span id="cb22-177"><a href="#cb22-177"></a>      dataset,</span>
+<span id="cb22-178"><a href="#cb22-178"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb22-179"><a href="#cb22-179"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb22-180"><a href="#cb22-180"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb22-181"><a href="#cb22-181"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb22-182"><a href="#cb22-182"></a>      )</span>
+<span id="cb22-183"><a href="#cb22-183"></a>    ),</span>
+<span id="cb22-184"><a href="#cb22-184"></a>    <span class="at">status =</span> <span class="fu">if_else</span>(imputed, <span class="st">"Imputed"</span>, <span class="st">"Observed"</span>)</span>
+<span id="cb22-185"><a href="#cb22-185"></a>  )</span>
+<span id="cb22-186"><a href="#cb22-186"></a><span class="in">```</span></span>
+<span id="cb22-187"><a href="#cb22-187"></a></span>
+<span id="cb22-190"><a href="#cb22-190"></a><span class="in">```{r}</span></span>
+<span id="cb22-191"><a href="#cb22-191"></a><span class="co">#| fig-width: 10</span></span>
+<span id="cb22-192"><a href="#cb22-192"></a><span class="co">#| fig-height: 4.5</span></span>
+<span id="cb22-193"><a href="#cb22-193"></a></span>
+<span id="cb22-194"><a href="#cb22-194"></a><span class="fu">ggplot</span>(comparison_data, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb22-195"><a href="#cb22-195"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb22-196"><a href="#cb22-196"></a>    <span class="fu">aes</span>(<span class="at">color =</span> status),</span>
+<span id="cb22-197"><a href="#cb22-197"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb22-198"><a href="#cb22-198"></a>    <span class="at">size =</span> <span class="fl">1.8</span></span>
+<span id="cb22-199"><a href="#cb22-199"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-200"><a href="#cb22-200"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb22-201"><a href="#cb22-201"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
+<span id="cb22-202"><a href="#cb22-202"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
+<span id="cb22-203"><a href="#cb22-203"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb22-204"><a href="#cb22-204"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span></span>
+<span id="cb22-205"><a href="#cb22-205"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-206"><a href="#cb22-206"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> dataset, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb22-207"><a href="#cb22-207"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb22-208"><a href="#cb22-208"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb22-209"><a href="#cb22-209"></a>      <span class="st">"Observed"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-210"><a href="#cb22-210"></a>      <span class="st">"Imputed"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb22-211"><a href="#cb22-211"></a>    ),</span>
+<span id="cb22-212"><a href="#cb22-212"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Observed"</span>, <span class="st">"Imputed"</span>)</span>
+<span id="cb22-213"><a href="#cb22-213"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-214"><a href="#cb22-214"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-215"><a href="#cb22-215"></a>    <span class="at">title =</span> <span class="st">"Regression imputation understates residual variation"</span>,</span>
+<span id="cb22-216"><a href="#cb22-216"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing three versions of the same simulated dataset"</span>,</span>
+<span id="cb22-217"><a href="#cb22-217"></a>    <span class="at">x =</span> <span class="st">"Predictor (X)"</span>,</span>
+<span id="cb22-218"><a href="#cb22-218"></a>    <span class="at">y =</span> <span class="st">"Response (Y)"</span>,</span>
+<span id="cb22-219"><a href="#cb22-219"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb22-220"><a href="#cb22-220"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-221"><a href="#cb22-221"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb22-222"><a href="#cb22-222"></a>  <span class="fu">theme</span>(</span>
+<span id="cb22-223"><a href="#cb22-223"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb22-224"><a href="#cb22-224"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb22-225"><a href="#cb22-225"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb22-226"><a href="#cb22-226"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb22-227"><a href="#cb22-227"></a>  )</span>
+<span id="cb22-228"><a href="#cb22-228"></a><span class="in">```</span></span>
+<span id="cb22-229"><a href="#cb22-229"></a></span>
+<span id="cb22-230"><a href="#cb22-230"></a><span class="fu">## Comparing Regression Estimates</span></span>
+<span id="cb22-231"><a href="#cb22-231"></a></span>
+<span id="cb22-232"><a href="#cb22-232"></a>Although regression imputation allows us to retain all 200 rows, it does not provide us with any additional observed values of $Y$. To investigate the consequences of this, I compare the estimated slope, R-squared, standard error of the slope, and confidence interval across the three datasets.</span>
+<span id="cb22-233"><a href="#cb22-233"></a></span>
+<span id="cb22-234"><a href="#cb22-234"></a>I define a function to extract these statistics from a regression model so that the same procedure can be repeated later in the simulation.</span>
+<span id="cb22-235"><a href="#cb22-235"></a></span>
+<span id="cb22-238"><a href="#cb22-238"></a><span class="in">```{r}</span></span>
+<span id="cb22-239"><a href="#cb22-239"></a>extract_estimates <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb22-240"><a href="#cb22-240"></a>  model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> data)</span>
+<span id="cb22-241"><a href="#cb22-241"></a>  model_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(model)</span>
+<span id="cb22-242"><a href="#cb22-242"></a>  interval <span class="ot">&lt;-</span> <span class="fu">confint</span>(model)[<span class="st">"x"</span>, ]</span>
+<span id="cb22-243"><a href="#cb22-243"></a></span>
+<span id="cb22-244"><a href="#cb22-244"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb22-245"><a href="#cb22-245"></a>    <span class="at">slope =</span> <span class="fu">coef</span>(model)[[<span class="st">"x"</span>]],</span>
+<span id="cb22-246"><a href="#cb22-246"></a>    <span class="at">r_squared =</span> model_summary<span class="sc">$</span>r.squared,</span>
+<span id="cb22-247"><a href="#cb22-247"></a>    <span class="at">std_error =</span> model_summary<span class="sc">$</span>coefficients[<span class="st">"x"</span>, <span class="st">"Std. Error"</span>],</span>
+<span id="cb22-248"><a href="#cb22-248"></a>    <span class="at">lower =</span> interval[<span class="dv">1</span>],</span>
+<span id="cb22-249"><a href="#cb22-249"></a>    <span class="at">upper =</span> interval[<span class="dv">2</span>],</span>
+<span id="cb22-250"><a href="#cb22-250"></a>    <span class="at">interval_width =</span> upper <span class="sc">-</span> lower,</span>
+<span id="cb22-251"><a href="#cb22-251"></a>    <span class="at">coverage =</span> lower <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">&amp;</span> upper <span class="sc">&gt;=</span> <span class="dv">2</span></span>
+<span id="cb22-252"><a href="#cb22-252"></a>  )</span>
+<span id="cb22-253"><a href="#cb22-253"></a>}</span>
+<span id="cb22-254"><a href="#cb22-254"></a></span>
+<span id="cb22-255"><a href="#cb22-255"></a>comparison_estimates <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb22-256"><a href="#cb22-256"></a>  <span class="st">"Original data"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(complete_data),</span>
+<span id="cb22-257"><a href="#cb22-257"></a>  <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(missing_data),</span>
+<span id="cb22-258"><a href="#cb22-258"></a>  <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(imputed_data),</span>
+<span id="cb22-259"><a href="#cb22-259"></a>  <span class="at">.id =</span> <span class="st">"method"</span></span>
+<span id="cb22-260"><a href="#cb22-260"></a>)</span>
+<span id="cb22-261"><a href="#cb22-261"></a></span>
+<span id="cb22-262"><a href="#cb22-262"></a>comparison_estimates <span class="sc">%&gt;%</span></span>
+<span id="cb22-263"><a href="#cb22-263"></a>  <span class="fu">select</span>(<span class="sc">-</span>coverage) <span class="sc">%&gt;%</span></span>
+<span id="cb22-264"><a href="#cb22-264"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb22-265"><a href="#cb22-265"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
+<span id="cb22-266"><a href="#cb22-266"></a></span>
+<span id="cb22-267"><a href="#cb22-267"></a><span class="in">```</span></span>
+<span id="cb22-268"><a href="#cb22-268"></a></span>
+<span id="cb22-269"><a href="#cb22-269"></a>The estimated slope is identical when using complete-case analysis and regression imputation. However, the R-squared increases from 0.786 to 0.873, while the standard error of the slope decreases by approximately 48%. The confidence interval is also narrower than that obtained using the original dataset.</span>
+<span id="cb22-270"><a href="#cb22-270"></a></span>
+<span id="cb22-271"><a href="#cb22-271"></a>Since the imputed values lie directly on the regression line estimated using the complete cases, their inclusion does not change the estimated slope. I can verify this by comparing the two estimates.</span>
+<span id="cb22-272"><a href="#cb22-272"></a></span>
+<span id="cb22-275"><a href="#cb22-275"></a><span class="in">```{r}</span></span>
+<span id="cb22-276"><a href="#cb22-276"></a><span class="fu">near</span>(</span>
+<span id="cb22-277"><a href="#cb22-277"></a>  comparison_estimates<span class="sc">$</span>slope[<span class="dv">2</span>],</span>
+<span id="cb22-278"><a href="#cb22-278"></a>  comparison_estimates<span class="sc">$</span>slope[<span class="dv">3</span>]</span>
+<span id="cb22-279"><a href="#cb22-279"></a>)</span>
+<span id="cb22-280"><a href="#cb22-280"></a></span>
+<span id="cb22-281"><a href="#cb22-281"></a><span class="in">```</span></span>
+<span id="cb22-282"><a href="#cb22-282"></a></span>
+<span id="cb22-283"><a href="#cb22-283"></a>These results show how regression imputation can preserve an estimated relationship between two variables while understating the uncertainty surrounding that relationship. However, these results are based on a single simulated dataset.</span>
+<span id="cb22-284"><a href="#cb22-284"></a></span>
+<span id="cb22-285"><a href="#cb22-285"></a><span class="fu">## Simulation Study</span></span>
+<span id="cb22-286"><a href="#cb22-286"></a></span>
+<span id="cb22-287"><a href="#cb22-287"></a>To investigate whether these results hold across different samples, I repeat the experiment 500 times. Each repetition generates a new dataset of 200 observations, then randomly removes half of the response values and performs regression imputation.</span>
+<span id="cb22-288"><a href="#cb22-288"></a></span>
+<span id="cb22-289"><a href="#cb22-289"></a>I am especially interested in the coverage of the confidence intervals. If a method produces well-calibrated 95% confidence intervals, approximately 95% of the intervals should contain the true population slope across repeated samples.</span>
+<span id="cb22-290"><a href="#cb22-290"></a></span>
+<span id="cb22-293"><a href="#cb22-293"></a><span class="in">```{r}</span></span>
+<span id="cb22-294"><a href="#cb22-294"></a>run_simulation <span class="ot">&lt;-</span> <span class="cf">function</span>(iteration) {</span>
+<span id="cb22-295"><a href="#cb22-295"></a>  original <span class="ot">&lt;-</span> <span class="fu">generate_data</span>()</span>
+<span id="cb22-296"><a href="#cb22-296"></a>  missing <span class="ot">&lt;-</span> <span class="fu">introduce_missingness</span>(original)</span>
+<span id="cb22-297"><a href="#cb22-297"></a>  imputed <span class="ot">&lt;-</span> <span class="fu">regression_impute</span>(missing)</span>
+<span id="cb22-298"><a href="#cb22-298"></a></span>
+<span id="cb22-299"><a href="#cb22-299"></a>  <span class="fu">bind_rows</span>(</span>
+<span id="cb22-300"><a href="#cb22-300"></a>    <span class="st">"Original data"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(original),</span>
+<span id="cb22-301"><a href="#cb22-301"></a>    <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(missing),</span>
+<span id="cb22-302"><a href="#cb22-302"></a>    <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="fu">extract_estimates</span>(imputed),</span>
+<span id="cb22-303"><a href="#cb22-303"></a>    <span class="at">.id =</span> <span class="st">"method"</span></span>
+<span id="cb22-304"><a href="#cb22-304"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-305"><a href="#cb22-305"></a>    <span class="fu">mutate</span>(<span class="at">iteration =</span> iteration)</span>
+<span id="cb22-306"><a href="#cb22-306"></a>}</span>
+<span id="cb22-307"><a href="#cb22-307"></a></span>
+<span id="cb22-308"><a href="#cb22-308"></a><span class="in">```</span></span>
+<span id="cb22-309"><a href="#cb22-309"></a></span>
+<span id="cb22-310"><a href="#cb22-310"></a>I first test the function using a single iteration.</span>
+<span id="cb22-311"><a href="#cb22-311"></a></span>
+<span id="cb22-314"><a href="#cb22-314"></a><span class="in">```{r}</span></span>
+<span id="cb22-315"><a href="#cb22-315"></a><span class="fu">run_simulation</span>(<span class="dv">1</span>)</span>
+<span id="cb22-316"><a href="#cb22-316"></a></span>
+<span id="cb22-317"><a href="#cb22-317"></a><span class="in">```</span></span>
+<span id="cb22-318"><a href="#cb22-318"></a></span>
+<span id="cb22-319"><a href="#cb22-319"></a>Having established that the function returns the desired output, I use <span class="in">`map()`</span> to repeat the experiment 500 times and <span class="in">`bind_rows()`</span> to combine the results into a single data frame.</span>
+<span id="cb22-320"><a href="#cb22-320"></a></span>
+<span id="cb22-323"><a href="#cb22-323"></a><span class="in">```{r}</span></span>
+<span id="cb22-324"><a href="#cb22-324"></a><span class="fu">set.seed</span>(<span class="dv">212</span>)</span>
+<span id="cb22-325"><a href="#cb22-325"></a></span>
+<span id="cb22-326"><a href="#cb22-326"></a>simulation_results <span class="ot">&lt;-</span> <span class="fu">map</span>(</span>
+<span id="cb22-327"><a href="#cb22-327"></a>  <span class="dv">1</span><span class="sc">:</span><span class="dv">500</span>,</span>
+<span id="cb22-328"><a href="#cb22-328"></a>  run_simulation</span>
+<span id="cb22-329"><a href="#cb22-329"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-330"><a href="#cb22-330"></a>  <span class="fu">bind_rows</span>()</span>
+<span id="cb22-331"><a href="#cb22-331"></a></span>
+<span id="cb22-332"><a href="#cb22-332"></a><span class="fu">dim</span>(simulation_results)</span>
+<span id="cb22-333"><a href="#cb22-333"></a></span>
+<span id="cb22-334"><a href="#cb22-334"></a><span class="in">```</span></span>
+<span id="cb22-335"><a href="#cb22-335"></a></span>
+<span id="cb22-336"><a href="#cb22-336"></a><span class="fu">## Simulation Results</span></span>
+<span id="cb22-337"><a href="#cb22-337"></a></span>
+<span id="cb22-338"><a href="#cb22-338"></a>For each method, I calculate the average estimated slope, R-squared, standard error, and confidence interval width. I also calculate the proportion of confidence intervals that contain the true population slope.</span>
+<span id="cb22-339"><a href="#cb22-339"></a></span>
+<span id="cb22-342"><a href="#cb22-342"></a><span class="in">```{r}</span></span>
+<span id="cb22-343"><a href="#cb22-343"></a>simulation_summary <span class="ot">&lt;-</span> simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb22-344"><a href="#cb22-344"></a>  <span class="fu">group_by</span>(method) <span class="sc">%&gt;%</span></span>
+<span id="cb22-345"><a href="#cb22-345"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb22-346"><a href="#cb22-346"></a>    <span class="at">mean_slope =</span> <span class="fu">mean</span>(slope),</span>
+<span id="cb22-347"><a href="#cb22-347"></a>    <span class="at">mean_r_squared =</span> <span class="fu">mean</span>(r_squared),</span>
+<span id="cb22-348"><a href="#cb22-348"></a>    <span class="at">mean_std_error =</span> <span class="fu">mean</span>(std_error),</span>
+<span id="cb22-349"><a href="#cb22-349"></a>    <span class="at">mean_interval_width =</span> <span class="fu">mean</span>(interval_width),</span>
+<span id="cb22-350"><a href="#cb22-350"></a>    <span class="at">coverage_rate =</span> <span class="fu">mean</span>(coverage),</span>
+<span id="cb22-351"><a href="#cb22-351"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb22-352"><a href="#cb22-352"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-353"><a href="#cb22-353"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb22-354"><a href="#cb22-354"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb22-355"><a href="#cb22-355"></a>      method,</span>
+<span id="cb22-356"><a href="#cb22-356"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb22-357"><a href="#cb22-357"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb22-358"><a href="#cb22-358"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb22-359"><a href="#cb22-359"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb22-360"><a href="#cb22-360"></a>      )</span>
+<span id="cb22-361"><a href="#cb22-361"></a>    )</span>
+<span id="cb22-362"><a href="#cb22-362"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-363"><a href="#cb22-363"></a>  <span class="fu">arrange</span>(method)</span>
+<span id="cb22-364"><a href="#cb22-364"></a></span>
+<span id="cb22-365"><a href="#cb22-365"></a>simulation_summary <span class="sc">%&gt;%</span></span>
+<span id="cb22-366"><a href="#cb22-366"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb22-367"><a href="#cb22-367"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb22-368"><a href="#cb22-368"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb22-369"><a href="#cb22-369"></a>      <span class="st">"Method"</span>,</span>
+<span id="cb22-370"><a href="#cb22-370"></a>      <span class="st">"Slope"</span>,</span>
+<span id="cb22-371"><a href="#cb22-371"></a>      <span class="st">"R-squared"</span>,</span>
+<span id="cb22-372"><a href="#cb22-372"></a>      <span class="st">"SE"</span>,</span>
+<span id="cb22-373"><a href="#cb22-373"></a>      <span class="st">"CI width"</span>,</span>
+<span id="cb22-374"><a href="#cb22-374"></a>      <span class="st">"Coverage"</span></span>
+<span id="cb22-375"><a href="#cb22-375"></a>    )</span>
+<span id="cb22-376"><a href="#cb22-376"></a>  )</span>
+<span id="cb22-377"><a href="#cb22-377"></a></span>
+<span id="cb22-378"><a href="#cb22-378"></a><span class="in">```</span></span>
+<span id="cb22-379"><a href="#cb22-379"></a></span>
+<span id="cb22-380"><a href="#cb22-380"></a><span class="fu">## Sampling Variability</span></span>
+<span id="cb22-381"><a href="#cb22-381"></a></span>
+<span id="cb22-382"><a href="#cb22-382"></a>Across the 500 simulations, the average estimated slope is approximately 2 for all three methods. However, regression imputation reduces the average standard error by approximately 50% relative to complete-case analysis. To investigate whether this corresponds to a reduction in actual sampling variability, I compare the distributions of the estimated slopes.</span>
+<span id="cb22-383"><a href="#cb22-383"></a></span>
+<span id="cb22-386"><a href="#cb22-386"></a><span class="in">```{r}</span></span>
+<span id="cb22-387"><a href="#cb22-387"></a><span class="co">#| fig-width: 7</span></span>
+<span id="cb22-388"><a href="#cb22-388"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb22-389"><a href="#cb22-389"></a></span>
+<span id="cb22-390"><a href="#cb22-390"></a>simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb22-391"><a href="#cb22-391"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb22-392"><a href="#cb22-392"></a>    <span class="at">method =</span> <span class="fu">factor</span>(</span>
+<span id="cb22-393"><a href="#cb22-393"></a>      method,</span>
+<span id="cb22-394"><a href="#cb22-394"></a>      <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb22-395"><a href="#cb22-395"></a>        <span class="st">"Original data"</span>,</span>
+<span id="cb22-396"><a href="#cb22-396"></a>        <span class="st">"Complete cases"</span>,</span>
+<span id="cb22-397"><a href="#cb22-397"></a>        <span class="st">"Regression imputation"</span></span>
+<span id="cb22-398"><a href="#cb22-398"></a>      )</span>
+<span id="cb22-399"><a href="#cb22-399"></a>    )</span>
+<span id="cb22-400"><a href="#cb22-400"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-401"><a href="#cb22-401"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> slope, <span class="at">fill =</span> method)) <span class="sc">+</span></span>
+<span id="cb22-402"><a href="#cb22-402"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb22-403"><a href="#cb22-403"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb22-404"><a href="#cb22-404"></a>    <span class="at">xintercept =</span> <span class="dv">2</span>,</span>
+<span id="cb22-405"><a href="#cb22-405"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb22-406"><a href="#cb22-406"></a>    <span class="at">color =</span> <span class="st">"gray30"</span></span>
+<span id="cb22-407"><a href="#cb22-407"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-408"><a href="#cb22-408"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> method, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb22-409"><a href="#cb22-409"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb22-410"><a href="#cb22-410"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb22-411"><a href="#cb22-411"></a>      <span class="st">"Original data"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-412"><a href="#cb22-412"></a>      <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-413"><a href="#cb22-413"></a>      <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb22-414"><a href="#cb22-414"></a>    )</span>
+<span id="cb22-415"><a href="#cb22-415"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-416"><a href="#cb22-416"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-417"><a href="#cb22-417"></a>    <span class="at">title =</span> <span class="st">"Distribution of estimated slopes across 500 simulations"</span>,</span>
+<span id="cb22-418"><a href="#cb22-418"></a>    <span class="at">x =</span> <span class="st">"Estimated slope"</span>,</span>
+<span id="cb22-419"><a href="#cb22-419"></a>    <span class="at">y =</span> <span class="st">"Density"</span>,</span>
+<span id="cb22-420"><a href="#cb22-420"></a>    <span class="at">caption =</span> <span class="st">"Dashed line indicates the true population slope."</span></span>
+<span id="cb22-421"><a href="#cb22-421"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-422"><a href="#cb22-422"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb22-423"><a href="#cb22-423"></a>  <span class="fu">theme</span>(</span>
+<span id="cb22-424"><a href="#cb22-424"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb22-425"><a href="#cb22-425"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb22-426"><a href="#cb22-426"></a>    <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb22-427"><a href="#cb22-427"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb22-428"><a href="#cb22-428"></a>  )</span>
+<span id="cb22-429"><a href="#cb22-429"></a><span class="in">```</span></span>
+<span id="cb22-430"><a href="#cb22-430"></a></span>
+<span id="cb22-431"><a href="#cb22-431"></a>I also compare the empirical standard deviation of the estimated slopes with the average standard error reported by the regression models.</span>
+<span id="cb22-432"><a href="#cb22-432"></a></span>
+<span id="cb22-435"><a href="#cb22-435"></a><span class="in">```{r}</span></span>
+<span id="cb22-436"><a href="#cb22-436"></a>simulation_results <span class="sc">%&gt;%</span></span>
+<span id="cb22-437"><a href="#cb22-437"></a>  <span class="fu">group_by</span>(method) <span class="sc">%&gt;%</span></span>
+<span id="cb22-438"><a href="#cb22-438"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb22-439"><a href="#cb22-439"></a>    <span class="at">empirical_sd =</span> <span class="fu">sd</span>(slope),</span>
+<span id="cb22-440"><a href="#cb22-440"></a>    <span class="at">mean_std_error =</span> <span class="fu">mean</span>(std_error),</span>
+<span id="cb22-441"><a href="#cb22-441"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb22-442"><a href="#cb22-442"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb22-443"><a href="#cb22-443"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb22-444"><a href="#cb22-444"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb22-445"><a href="#cb22-445"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb22-446"><a href="#cb22-446"></a>      <span class="st">"Method"</span>,</span>
+<span id="cb22-447"><a href="#cb22-447"></a>      <span class="st">"Empirical SD"</span>,</span>
+<span id="cb22-448"><a href="#cb22-448"></a>      <span class="st">"Mean SE"</span></span>
+<span id="cb22-449"><a href="#cb22-449"></a>    )</span>
+<span id="cb22-450"><a href="#cb22-450"></a>  )</span>
+<span id="cb22-451"><a href="#cb22-451"></a><span class="in">```</span></span>
+<span id="cb22-452"><a href="#cb22-452"></a></span>
+<span id="cb22-453"><a href="#cb22-453"></a>The distributions of the estimated slopes in both cases are identical. We see that regression imputation does not reduce the actual sampling variability of the estimated slope in this experiment, despite producing smaller standard errors.</span>
+<span id="cb22-454"><a href="#cb22-454"></a></span>
+<span id="cb22-455"><a href="#cb22-455"></a><span class="fu">## Confidence Interval Coverage</span></span>
+<span id="cb22-456"><a href="#cb22-456"></a></span>
+<span id="cb22-457"><a href="#cb22-457"></a>Given the discrepancy between the actual sampling variability and the estimated standard errors, I examine how frequently the confidence intervals contain the true population slope.</span>
+<span id="cb22-458"><a href="#cb22-458"></a></span>
+<span id="cb22-461"><a href="#cb22-461"></a><span class="in">```{r}</span></span>
+<span id="cb22-462"><a href="#cb22-462"></a><span class="co">#| fig-width: 7</span></span>
+<span id="cb22-463"><a href="#cb22-463"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb22-464"><a href="#cb22-464"></a></span>
+<span id="cb22-465"><a href="#cb22-465"></a>simulation_summary <span class="sc">%&gt;%</span></span>
+<span id="cb22-466"><a href="#cb22-466"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb22-467"><a href="#cb22-467"></a>    <span class="at">x =</span> coverage_rate,</span>
+<span id="cb22-468"><a href="#cb22-468"></a>    <span class="at">y =</span> <span class="fu">fct_rev</span>(method),</span>
+<span id="cb22-469"><a href="#cb22-469"></a>    <span class="at">fill =</span> method</span>
+<span id="cb22-470"><a href="#cb22-470"></a>  )) <span class="sc">+</span></span>
+<span id="cb22-471"><a href="#cb22-471"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb22-472"><a href="#cb22-472"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb22-473"><a href="#cb22-473"></a>    <span class="at">xintercept =</span> <span class="fl">0.95</span>,</span>
+<span id="cb22-474"><a href="#cb22-474"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb22-475"><a href="#cb22-475"></a>    <span class="at">color =</span> <span class="st">"gray30"</span></span>
+<span id="cb22-476"><a href="#cb22-476"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-477"><a href="#cb22-477"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb22-478"><a href="#cb22-478"></a>    <span class="fu">aes</span>(</span>
+<span id="cb22-479"><a href="#cb22-479"></a>      <span class="at">label =</span> scales<span class="sc">::</span><span class="fu">percent</span>(</span>
+<span id="cb22-480"><a href="#cb22-480"></a>        coverage_rate,</span>
+<span id="cb22-481"><a href="#cb22-481"></a>        <span class="at">accuracy =</span> <span class="fl">0.1</span></span>
+<span id="cb22-482"><a href="#cb22-482"></a>      )</span>
+<span id="cb22-483"><a href="#cb22-483"></a>    ),</span>
+<span id="cb22-484"><a href="#cb22-484"></a>    <span class="at">hjust =</span> <span class="fl">1.15</span>,</span>
+<span id="cb22-485"><a href="#cb22-485"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb22-486"><a href="#cb22-486"></a>    <span class="at">fontface =</span> <span class="st">"bold"</span></span>
+<span id="cb22-487"><a href="#cb22-487"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-488"><a href="#cb22-488"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb22-489"><a href="#cb22-489"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb22-490"><a href="#cb22-490"></a>      <span class="st">"Original data"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-491"><a href="#cb22-491"></a>      <span class="st">"Complete cases"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb22-492"><a href="#cb22-492"></a>      <span class="st">"Regression imputation"</span> <span class="ot">=</span> <span class="st">"darkorange"</span></span>
+<span id="cb22-493"><a href="#cb22-493"></a>    )</span>
+<span id="cb22-494"><a href="#cb22-494"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-495"><a href="#cb22-495"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb22-496"><a href="#cb22-496"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(),</span>
+<span id="cb22-497"><a href="#cb22-497"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb22-498"><a href="#cb22-498"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-499"><a href="#cb22-499"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-500"><a href="#cb22-500"></a>    <span class="at">title =</span> <span class="st">"Empirical coverage of confidence intervals across the simulations"</span>,</span>
+<span id="cb22-501"><a href="#cb22-501"></a>    <span class="at">x =</span> <span class="st">"Proportion of intervals containing the true slope"</span>,</span>
+<span id="cb22-502"><a href="#cb22-502"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb22-503"><a href="#cb22-503"></a>    <span class="at">caption =</span> <span class="st">"Dashed line indicates 95% coverage."</span></span>
+<span id="cb22-504"><a href="#cb22-504"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-505"><a href="#cb22-505"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb22-506"><a href="#cb22-506"></a>  <span class="fu">theme</span>(</span>
+<span id="cb22-507"><a href="#cb22-507"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb22-508"><a href="#cb22-508"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb22-509"><a href="#cb22-509"></a>    <span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb22-510"><a href="#cb22-510"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)</span>
+<span id="cb22-511"><a href="#cb22-511"></a>  )</span>
+<span id="cb22-512"><a href="#cb22-512"></a><span class="in">```</span></span>
+<span id="cb22-513"><a href="#cb22-513"></a></span>
+<span id="cb22-514"><a href="#cb22-514"></a>While the confidence intervals obtained using the original data and complete-case analysis contain the true slope in 94.2% and 95.6% of the simulations, respectively, those obtained following regression imputation do so in only 64.6% of the simulations.</span>
+<span id="cb22-515"><a href="#cb22-515"></a></span>
+<span id="cb22-516"><a href="#cb22-516"></a>Since the imputed values are generated using the regression model estimated from the complete cases, they do not provide independent information about the relationship between the variables. Treating them as observed values still produces narrower confidence intervals. So, even when regression imputation preserves the estimated slope, it can give us misleading information about the precision of that estimate.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -1066,8 +2120,6 @@ cookieconsent.run({
     </div>
   </div>
 </footer>
-
-
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>
