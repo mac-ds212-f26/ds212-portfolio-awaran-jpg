@@ -1,5 +1,5 @@
 ---
-title: "Regression Imputation Experiment"
+title: "Area Distortion in Map Projections"
 format: html
 execute:
   warning: false
