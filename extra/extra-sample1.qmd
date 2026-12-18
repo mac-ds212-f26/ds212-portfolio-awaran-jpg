@@ -1,5 +1,484 @@
 ---
-title: "Extra Sample 1"
+title: "Regression Imputation Experiment"
+format: html
+execute:
+  warning: false
+  message: false
+  echo: true
 ---
 
-Add content here
+## Motivation
+
+In ICA 8, we explored approaches to handling missing data, which included regression imputation. It uses information from observed variables to predict missing values, allowing us to retain observations that would otherwise be excluded from an analysis. However, the resulting dataset contains a combination of observed and predicted values.
+
+I'd like to investigate whether treating predicted values as observed data can lead to misleading statistical conclusions. Specifically, can regression imputation preserve an estimated relationship between two variables while making us more confident in that estimate than we should be?
+
+To investigate this question, I generate synthetic data with a known relationship between two variables, introduce missingness, and compare the results obtained using complete-case analysis and regression imputation. I then extend this experiment through repeated simulations to evaluate the reliability of the resulting confidence intervals.
+
+## Setup
+
+```{r}
+library(tidyverse)
+
+set.seed(212)
+
+```
+
+## Generating Synthetic Data
+
+First, I generate a dataset for which the underlying relationship between the variables is known, with 200 observations of a predictor variable, $X$, drawn from a standard normal distribution. I construct a response variable, $Y$, according to the equation:
+
+$$
+Y = 5 + 2X + \varepsilon
+$$
+
+where $\varepsilon$ is an independent error term drawn from a standard normal distribution.
+
+The true slope of the relationship between $X$ and $Y$ is therefore 2. By generating the data, I can compare the estimates obtained from different versions of the dataset against this known parameter.
+
+The data-generating process can be defined as a function so that it can be reused later in the analysis.
+
+
+```{r}
+generate_data <- function(n = 200) {
+  tibble(
+    x = rnorm(n),
+    y = 5 + 2 * x + rnorm(n)
+  )
+}
+
+complete_data <- generate_data()
+
+```
+
+I first examine the relationship between the two variables before introducing any missing values.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(complete_data, aes(x = x, y = y)) +
+  geom_point(
+    color = "steelblue",
+    alpha = 0.6,
+    size = 2
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    color = "black",
+    fill = "gray"
+  ) +
+  labs(
+    title = "The original relationship between X and Y",
+    subtitle = "200 simulated observations",
+    x = "Predictor (X)",
+    y = "Response (Y)"
+  ) +
+  theme_minimal()
+
+```
+
+## Introducing Missingness
+
+To investigate the consequences of regression imputation, I randomly remove 50% of the values of $Y$, while retaining all values of $X$. Since the probability of a value being removed does not depend on either variable, this represents missing completely at random (MCAR).
+
+I use this mechanism to isolate the consequences of regression imputation from potential bias introduced by the missingness mechanism itself.
+
+```{r}
+introduce_missingness <- function(data, proportion = 0.5) {
+  missing_rows <- sample(
+    seq_len(nrow(data)),
+    size = round(nrow(data) * proportion)
+  )
+
+  data$y[missing_rows] <- NA
+
+  data
+}
+
+missing_data <- introduce_missingness(complete_data)
+
+missing_data %>%
+  summarize(
+    observations = n(),
+    missing = sum(is.na(y)),
+    proportion_missing = mean(is.na(y))
+  )
+
+```
+
+## Regression Imputation
+
+Using the observations for which both variables are available, I estimate a linear regression model predicting $Y$ from $X$. I then use this model to predict the missing values of $Y$.
+
+Unlike complete-case analysis, regression imputation allows all 200 rows to be retained. However, the predicted values do not contain the random variation present in the original observations.
+
+```{r}
+regression_impute <- function(data) {
+  model <- lm(y ~ x, data = data)
+
+  data |>
+    mutate(
+      imputed = is.na(y),
+      y = if_else(
+        imputed,
+        predict(model, newdata = data),
+        y
+      )
+    )
+}
+
+imputed_data <- regression_impute(missing_data)
+
+imputed_data %>%
+  summarize(
+    observations = n(),
+    missing = sum(is.na(y)),
+    imputed = sum(imputed)
+  )
+
+```
+
+## Comparing the Datasets
+
+I compare the original dataset, the remaining complete cases, and the dataset constructed through regression imputation. Here, I can examine how imputation changes the distribution of observations around the fitted regression line.
+
+```{r}
+comparison_data <- bind_rows(
+  complete_data |>
+    mutate(
+      dataset = "Original data",
+      imputed = FALSE
+    ),
+  missing_data |>
+    drop_na(y) |>
+    mutate(
+      dataset = "Complete cases",
+      imputed = FALSE
+    ),
+  imputed_data |>
+    mutate(dataset = "Regression imputation")
+) |>
+  mutate(
+    dataset = factor(
+      dataset,
+      levels = c(
+        "Original data",
+        "Complete cases",
+        "Regression imputation"
+      )
+    ),
+    status = if_else(imputed, "Imputed", "Observed")
+  )
+```
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+
+ggplot(comparison_data, aes(x = x, y = y)) +
+  geom_point(
+    aes(color = status),
+    alpha = 0.6,
+    size = 1.8
+  ) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    color = "black",
+    fill = "grey80"
+  ) +
+  facet_wrap(~ dataset, nrow = 1) +
+  scale_color_manual(
+    values = c(
+      "Observed" = "steelblue",
+      "Imputed" = "darkorange"
+    ),
+    breaks = c("Observed", "Imputed")
+  ) +
+  labs(
+    title = "Regression imputation understates residual variation",
+    subtitle = "Comparing three versions of the same simulated dataset",
+    x = "Predictor (X)",
+    y = "Response (Y)",
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## Comparing Regression Estimates
+
+Although regression imputation allows us to retain all 200 rows, it does not provide us with any additional observed values of $Y$. To investigate the consequences of this, I compare the estimated slope, R-squared, standard error of the slope, and confidence interval across the three datasets.
+
+I define a function to extract these statistics from a regression model so that the same procedure can be repeated later in the simulation.
+
+```{r}
+extract_estimates <- function(data) {
+  model <- lm(y ~ x, data = data)
+  model_summary <- summary(model)
+  interval <- confint(model)["x", ]
+
+  tibble(
+    slope = coef(model)[["x"]],
+    r_squared = model_summary$r.squared,
+    std_error = model_summary$coefficients["x", "Std. Error"],
+    lower = interval[1],
+    upper = interval[2],
+    interval_width = upper - lower,
+    coverage = lower <= 2 & upper >= 2
+  )
+}
+
+comparison_estimates <- bind_rows(
+  "Original data" = extract_estimates(complete_data),
+  "Complete cases" = extract_estimates(missing_data),
+  "Regression imputation" = extract_estimates(imputed_data),
+  .id = "method"
+)
+
+comparison_estimates %>%
+  select(-coverage) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+  knitr::kable()
+
+```
+
+The estimated slope is identical when using complete-case analysis and regression imputation. However, the R-squared increases from 0.786 to 0.873, while the standard error of the slope decreases by approximately 48%. The confidence interval is also narrower than that obtained using the original dataset.
+
+Since the imputed values lie directly on the regression line estimated using the complete cases, their inclusion does not change the estimated slope. I can verify this by comparing the two estimates.
+
+```{r}
+near(
+  comparison_estimates$slope[2],
+  comparison_estimates$slope[3]
+)
+
+```
+
+These results show how regression imputation can preserve an estimated relationship between two variables while understating the uncertainty surrounding that relationship. However, these results are based on a single simulated dataset.
+
+## Simulation Study
+
+To investigate whether these results hold across different samples, I repeat the experiment 500 times. Each repetition generates a new dataset of 200 observations, then randomly removes half of the response values and performs regression imputation.
+
+I am especially interested in the coverage of the confidence intervals. If a method produces well-calibrated 95% confidence intervals, approximately 95% of the intervals should contain the true population slope across repeated samples.
+
+```{r}
+run_simulation <- function(iteration) {
+  original <- generate_data()
+  missing <- introduce_missingness(original)
+  imputed <- regression_impute(missing)
+
+  bind_rows(
+    "Original data" = extract_estimates(original),
+    "Complete cases" = extract_estimates(missing),
+    "Regression imputation" = extract_estimates(imputed),
+    .id = "method"
+  ) %>%
+    mutate(iteration = iteration)
+}
+
+```
+
+I first test the function using a single iteration.
+
+```{r}
+run_simulation(1)
+
+```
+
+Having established that the function returns the desired output, I use `map()` to repeat the experiment 500 times and `bind_rows()` to combine the results into a single data frame.
+
+```{r}
+set.seed(212)
+
+simulation_results <- map(
+  1:500,
+  run_simulation
+) %>%
+  bind_rows()
+
+dim(simulation_results)
+
+```
+
+## Simulation Results
+
+For each method, I calculate the average estimated slope, R-squared, standard error, and confidence interval width. I also calculate the proportion of confidence intervals that contain the true population slope.
+
+```{r}
+simulation_summary <- simulation_results %>%
+  group_by(method) %>%
+  summarize(
+    mean_slope = mean(slope),
+    mean_r_squared = mean(r_squared),
+    mean_std_error = mean(std_error),
+    mean_interval_width = mean(interval_width),
+    coverage_rate = mean(coverage),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    method = factor(
+      method,
+      levels = c(
+        "Original data",
+        "Complete cases",
+        "Regression imputation"
+      )
+    )
+  ) %>%
+  arrange(method)
+
+simulation_summary %>%
+  knitr::kable(
+    digits = 3,
+    col.names = c(
+      "Method",
+      "Slope",
+      "R-squared",
+      "SE",
+      "CI width",
+      "Coverage"
+    )
+  )
+
+```
+
+## Sampling Variability
+
+Across the 500 simulations, the average estimated slope is approximately 2 for all three methods. However, regression imputation reduces the average standard error by approximately 50% relative to complete-case analysis. To investigate whether this corresponds to a reduction in actual sampling variability, I compare the distributions of the estimated slopes.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+
+simulation_results %>%
+  mutate(
+    method = factor(
+      method,
+      levels = c(
+        "Original data",
+        "Complete cases",
+        "Regression imputation"
+      )
+    )
+  ) %>%
+  ggplot(aes(x = slope, fill = method)) +
+  geom_density(alpha = 0.5) +
+  geom_vline(
+    xintercept = 2,
+    linetype = "dashed",
+    color = "gray30"
+  ) +
+  facet_wrap(~ method, ncol = 1) +
+  scale_fill_manual(
+    values = c(
+      "Original data" = "steelblue",
+      "Complete cases" = "steelblue",
+      "Regression imputation" = "darkorange"
+    )
+  ) +
+  labs(
+    title = "Distribution of estimated slopes across 500 simulations",
+    x = "Estimated slope",
+    y = "Density",
+    caption = "Dashed line indicates the true population slope."
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+I also compare the empirical standard deviation of the estimated slopes with the average standard error reported by the regression models.
+
+```{r}
+simulation_results %>%
+  group_by(method) %>%
+  summarize(
+    empirical_sd = sd(slope),
+    mean_std_error = mean(std_error),
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    digits = 3,
+    col.names = c(
+      "Method",
+      "Empirical SD",
+      "Mean SE"
+    )
+  )
+```
+
+The distributions of the estimated slopes in both cases are identical. We see that regression imputation does not reduce the actual sampling variability of the estimated slope in this experiment, despite producing smaller standard errors.
+
+## Confidence Interval Coverage
+
+Given the discrepancy between the actual sampling variability and the estimated standard errors, I examine how frequently the confidence intervals contain the true population slope.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+
+simulation_summary %>%
+  ggplot(aes(
+    x = coverage_rate,
+    y = fct_rev(method),
+    fill = method
+  )) +
+  geom_col(width = 0.6) +
+  geom_vline(
+    xintercept = 0.95,
+    linetype = "dashed",
+    color = "gray30"
+  ) +
+  geom_text(
+    aes(
+      label = scales::percent(
+        coverage_rate,
+        accuracy = 0.1
+      )
+    ),
+    hjust = 1.15,
+    color = "white",
+    fontface = "bold"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Original data" = "steelblue",
+      "Complete cases" = "steelblue",
+      "Regression imputation" = "darkorange"
+    )
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, 1)
+  ) +
+  labs(
+    title = "Empirical coverage of confidence intervals across the simulations",
+    x = "Proportion of intervals containing the true slope",
+    y = NULL,
+    caption = "Dashed line indicates 95% coverage."
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+While the confidence intervals obtained using the original data and complete-case analysis contain the true slope in 94.2% and 95.6% of the simulations, respectively, those obtained following regression imputation do so in only 64.6% of the simulations.
+
+Since the imputed values are generated using the regression model estimated from the complete cases, they do not provide independent information about the relationship between the variables. Treating them as observed values still produces narrower confidence intervals. So, even when regression imputation preserves the estimated slope, it can give us misleading information about the precision of that estimate.

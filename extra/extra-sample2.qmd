@@ -1,5 +1,265 @@
 ---
-title: "Extra Sample 2"
+title: "The Cost of Inefficient Code"
+format: html
+execute:
+  warning: false
+  message: false
+  echo: true
 ---
 
-Add content here
+## Introduction
+
+In ICAs 11 and 12, we explored several approaches to iteration in R and compared their computational efficiency. While different approaches can produce the same output, they can differ in the amount of time and memory allocation.
+
+In the ICAs, we compared four approaches at a fixed input size. I am now interested in exploring how the differences between these approaches change as the size of the input increases.
+
+In this experiment, I compare the computational time and memory requirements of four approaches to performing a numerical operation: a for loop without preallocated storage, a for loop with preallocated storage, iteration using `purrr`, and vectorization.
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(bench)
+
+```
+
+## Iteration Methods
+
+I first define four functions based on the approaches used in ICAs 11 and 12. Each function constructs a vector of integers from 1 to `n`, but uses a different approach to do so.
+
+### For Loop Without Preallocated Storage
+
+The first approach starts with an empty vector and appends an integer to the vector in each iteration.
+
+```{r}
+loop_no_storage <- function(n) {
+  x <- integer()
+
+  for (i in seq_len(n)) {
+    x <- c(x, i)
+  }
+
+  x
+}
+
+```
+
+### For Loop With Preallocated Storage
+
+The second approach allocates storage for the entire vector before iteration begins.
+
+```{r}
+loop_with_storage <- function(n) {
+  x <- vector("integer", length = n)
+
+  for (i in seq_len(n)) {
+    x[i] <- i
+  }
+
+  x
+}
+
+```
+
+### Purrr Iteration
+
+The third approach uses `map_int()` to apply a function to each element and return an integer vector.
+
+```{r}
+purrr_map <- function(n) {
+  map_int(seq_len(n), ~ .x)
+}
+```
+
+### Vectorization
+
+The final approach uses the `seq()` function to construct the vector without explicitly iterating over its elements.
+
+```{r}
+standard_func <- function(n) {
+  seq(1L, n)
+}
+```
+
+### Testing the Functions
+
+Before comparing computational efficiency, I check that all four functions can produce the same output.
+
+```{r}
+expected <- 1:10
+
+identical(loop_no_storage(10), expected)
+identical(loop_with_storage(10), expected)
+identical(purrr_map(10), expected)
+identical(standard_func(10), expected)
+```
+
+All four approaches produce identical outputs. This allows us to compare their computational efficiency while holding the desired output constant.
+
+## Benchmarking Experiment
+
+We have previously compared the computational efficiency of the four approaches at a single input size. To investigate how these approaches scale, I define a function that performs the same comparison for a given input size.
+
+I use the median execution time and memory allocation to measure computational efficiency.
+
+```{r}
+benchmark_methods <- function(n) {
+  bench::mark(
+    loop_no_storage = loop_no_storage(n),
+    loop_with_storage = loop_with_storage(n),
+    purrr_map = purrr_map(n),
+    standard_func = standard_func(n),
+    iterations = 10
+  ) %>%
+    mutate(
+      method = as.character(expression),
+      input_size = n
+    ) %>%
+    select(method, input_size, median, mem_alloc)
+}
+
+benchmark_methods(100)
+
+```
+
+I then apply this function to five different input sizes using `map()`. This allows me to examine how the differences in computational efficiency change as the input size increases.
+
+```{r}
+input_sizes <- c(100, 1000, 5000, 10000, 50000)
+
+benchmark_results <- map(input_sizes, benchmark_methods) %>%
+  bind_rows()
+
+```
+
+Execution time is expressed in milliseconds, and memory allocation is expressed in megabytes.
+
+```{r}
+benchmark_results <- benchmark_results %>%
+  mutate(
+    time_ms = as.numeric(median) * 1000,
+    memory_mb = as.numeric(mem_alloc) / 1e6,
+    method = factor(
+      method,
+      levels = c(
+        "loop_no_storage",
+        "loop_with_storage",
+        "purrr_map",
+        "standard_func"
+      ),
+      labels = c(
+        "Loop without preallocation",
+        "Loop with preallocation",
+        "Purrr iteration",
+        "Vectorization"
+      )
+    )
+  )
+
+```
+
+The table below compares the computational efficiency of the four approaches at the largest input size.
+
+```{r}
+benchmark_results %>%
+  filter(input_size == max(input_size)) %>%
+  select(method, median, mem_alloc) %>%
+  mutate(
+    median = as.character(median),
+    mem_alloc = as.character(mem_alloc)
+  ) %>%
+  knitr::kable(
+    col.names = c("Method", "Median Execution Time",
+                  "Memory Allocation"),
+    caption = "Computational efficiency at an input size of 50,000."
+  )
+
+```
+
+## Execution Time
+
+I first examine how the execution time of each approach changes as the input size increases, with logarithmic scales on both axes.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(benchmark_results,
+       aes(x = input_size, y = time_ms,
+           color = method)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_log10(
+    breaks = input_sizes,
+    labels = scales::comma
+  ) +
+  scale_y_log10(
+    breaks = 10^(-3:3),
+    labels = scales::label_number()
+  ) +
+  labs(
+    title = "Execution Time by Input Size",
+    x = "Input Size",
+    y = "Median Execution Time (ms)",
+    color = "Method"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom") +
+  guides(color = guide_legend(nrow = 2))
+
+```
+
+We see that the differences in execution time become considerably more pronounced as the input size increases. While the loop without preallocated storage initially outperforms purrr iteration, it becomes the slowest approach at larger input sizes. At an input size of 50,000, the loop with preallocated storage is approximately 1,190 times faster than the loop without preallocated storage. The execution time of the vectorized approach, meanwhile, remains relatively constant across the input sizes considered.
+
+## Memory Allocation
+
+I next examine how the amount of memory allocated by each approach changes as the input size increases.
+
+Since the vectorized approach reports zero memory allocation, I use a pseudo-logarithmic scale on the vertical axis.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(benchmark_results,
+       aes(x = input_size, y = memory_mb,
+           color = method)) +
+  geom_line(aes(linetype = method), linewidth = 1) +
+  geom_point(size = 2) +
+  scale_linetype_manual(
+    values = c("solid", "solid", "dashed", "solid")
+  ) +
+  scale_x_log10(
+    breaks = input_sizes,
+    labels = scales::comma
+  ) +
+  scale_y_continuous(
+    trans = scales::pseudo_log_trans(
+      sigma = 0.0001, base = 10
+    ),
+    breaks = c(0, 0.001, 0.01, 0.1, 1, 10, 100, 1000),
+    labels = scales::label_number()
+  ) +
+  labs(
+    title = "Memory Allocation by Input Size",
+    x = "Input Size",
+    y = "Memory Allocation (MB)",
+    color = "Method",
+    linetype = "Method"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom") +
+  guides(
+    color = guide_legend(nrow = 2),
+    linetype = guide_legend(nrow = 2)
+  )
+
+```
+
+## Discussion
+
+The results overall confirm the importance of considering computational efficiency when selecting an approach to iteration in R. Although the differences between approaches may seem small when working with small datasets, they can become substantial as the size of the input increases. Particularly, repeatedly allocating storage can be considerably more expensive than allocating the necessary storage before iteration begins.
+
+The results also show that an approach that is efficient in terms of memory allocation is not always equally efficient in terms of execution time. Although purrr iteration and the preallocated loop allocated identical amounts of memory in this experiment, the latter consistently performed faster.
+
+This experiment does have some limitations. Constructing a vector of consecutive integers is relatively simple, which contributes to the particularly strong performance of the vectorizerd approach. The memory allocation measured here also represents a cumulative allocation rather than peak memory usage. The precise results can also vary depending on the hardware and software used.

@@ -1,0 +1,180 @@
+---
+title: "Regression Imputation Experiment"
+format: html
+execute:
+  warning: false
+  message: false
+  echo: true
+---
+
+## Introduction
+
+In ICA 4, we explored how changing the coordinate reference system of spatial data can affect the appearance of a map. Different map projections preserve different geographic properties, and the choice of projection can influence how information is communicated.
+
+I was interested in examining the extent to which the choice of projection affects the representation of geographic area, and I wanted to specifically quantify the differences between them.
+
+In this experiment, I compare the representation of the contiguous United States under the Web Mercator and Albers equal-area projections. I then examine how the projected areas of individual states differ between the two projections.
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(sf)
+library(USAboundaries)
+```
+
+## Data Preparation
+
+I use geographic boundaries from the `USAboundaries` package to examine the representation of individual states under different map projections. I restrict the analysis to the 48 contiguous states.
+
+```{r}
+states <- us_states() %>%
+  filter(state_name %in% state.name,
+         !state_name %in% c("Alaska", "Hawaii"))
+
+states %>%
+  st_drop_geometry() %>%
+  select(state_name) %>%
+  nrow()
+```
+
+Before transforming the spatial data, I identify its original coordinate reference system using `st_crs()`.
+
+```{r}
+st_crs(states)$input
+```
+
+## Comparing Map Projections
+
+Web Mercator is widely used in online maps but does not preserve geographic area. The Albers equal-area projection, on the other hand, preserves area and is suitable for mapping the contiguous United States.
+
+I transform the original spatial data into these two coordinate reference systems using `st_transform()`.
+
+```{r}
+states_mercator <- states %>%
+  st_transform(crs = 3857)
+
+states_albers <- states %>%
+  st_transform(crs = 5070)
+```
+
+I first visualize the spatial data under each projection to examine how the choice of coordinate reference system affects the appearance of the contiguous United States.
+
+### Web Mercator
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+
+ggplot(states_mercator) +
+  geom_sf(fill = "steelblue", color = "white",
+          linewidth = 0.3) +
+  labs(
+    title = "Web Mercator Projection"
+  ) +
+  theme_void()
+```
+
+### Albers Equal-Area
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+
+ggplot(states_albers) +
+  geom_sf(fill = "steelblue", color = "white",
+          linewidth = 0.3) +
+  labs(
+    title = "Albers Equal-Area Projection"
+  ) +
+  theme_void()
+```
+
+## Measuring Area Distortion
+
+The above maps allow for a visual comparison of the projections, but they do not indicate the magnitude of area distortion. To quantify these differences, I use `st_area()` to calculate the projected area of each state under both coordinate reference systems.
+
+Since the Albers equal-area projection preserves geographic area, I use the areas obtained under this projection as a reference.
+
+```{r}
+area_results <- states_albers %>%
+  mutate(
+    area_albers = as.numeric(st_area(states_albers)) / 1e6,
+    area_mercator = as.numeric(st_area(states_mercator)) / 1e6,
+    distortion = (area_mercator / area_albers - 1) * 100
+  )
+```
+
+The areas are expressed in square kilometers. I calculate the percentage difference between the projected areas using the following formula:
+
+$$
+\text{Area Distortion} =
+\frac{A_{\text{Mercator}} - A_{\text{Albers}}}
+{A_{\text{Albers}}} \times 100
+$$
+
+A positive value indicates that the area of a state is exaggerated under the Web Mercator projection relative to the Albers equal-area projection.
+
+I first compare the five states with the greatest area distortion to the five states experiencing the least.
+
+```{r}
+area_table <- area_results %>%
+  st_drop_geometry() %>%
+  select(state_name, area_albers, area_mercator, distortion)
+
+bind_rows(
+  area_table %>%
+    slice_max(distortion, n = 5),
+  area_table %>%
+    slice_min(distortion, n = 5)
+) %>%
+  knitr::kable(
+    digits = 1,
+    format.args = list(big.mark = ","),
+    col.names = c(
+      "State",
+      "Albers Area (km²)",
+      "Mercator Area (km²)",
+      "Area Distortion (%)"
+    ),
+    caption = "States with the greatest and least area distortion."
+  )
+```
+
+We can see that the states with the greatest area distortion are generally located farther north. Under the Web Mercator projection, the projected area of North Dakota is approximately 118.6% greater than under the Albers equal-area projection. In contrast, the projected area of Florida is only 30.3% greater.
+
+## Geographic Distribution of Area Distortion
+
+To examine the geographic distribution of area distortion, I construct a choropleth map in which each state is shaded according to the percentage difference between its projected areas.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(area_results) +
+  geom_sf(aes(fill = distortion),
+          color = "white",
+          linewidth = 0.3) +
+  scale_fill_gradient(
+    low = "lightblue",
+    high = "darkblue",
+    labels = scales::label_number(suffix = "%")
+  ) +
+  labs(
+    title = "Area Distortion Under Web Mercator",
+    subtitle = "Relative to the Albers equal-area projection",
+    fill = "Area Distortion"
+  ) +
+  theme_void() +
+  theme(legend.position = "bottom")
+```
+
+The map illustrates a clear geographic pattern in area distortion. States at higher latitudes generally experience greater distortion than those at lower latitudes. The differences are particularly apparent when comparing states along the northern border with those along the Gulf Coast.
+
+## Discussion
+
+Overall, the results illustrate the importance of considering the properties of map projections when visualizing spatial data. Although  both projections use the same underlying geographic data, they represent the relative areas of states differently. This would especially have implications when the relative sizes of geographic regions are important to the interpretation of a visualization.
+
+While an equal-area projection is preferable when accurately  representing geographic area is important, the suitability of a  projection ultimately depends on the purpose of the map.
+
+A key limitation of this experiment is that I only examine area distortion for two projections of a specific geographic region. Other projections may introduce different forms of distortion, including distortion of shape, distance, and direction.

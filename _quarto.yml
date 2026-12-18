@@ -99,6 +99,7 @@ book:
       chapters:
       - extra/extra-sample1.qmd
       - extra/extra-sample2.qmd
+      - extra/extra-sample3.qmd
 
 
 
