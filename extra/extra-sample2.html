@@ -507,7 +507,7 @@ cookieconsent.run({
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../extra/extra-sample3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regression Imputation Experiment</span></a>
+  <a href="../extra/extra-sample3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Area Distortion in Map Projections</span></a>
   </div>
 </li>
       </ul>
@@ -657,10 +657,10 @@ cookieconsent.run({
 <pre><code># A tibble: 4 × 4
   method            input_size   median mem_alloc
   &lt;chr&gt;                  &lt;dbl&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 loop_no_storage          100  18.53µs   20.98KB
-2 loop_with_storage        100   3.34µs      448B
-3 purrr_map                100  55.99µs      10KB
-4 standard_func            100   2.85µs    6.35KB</code></pre>
+1 loop_no_storage          100  17.12µs   20.98KB
+2 loop_with_storage        100   3.22µs      448B
+3 purrr_map                100  54.65µs      10KB
+4 standard_func            100   2.71µs    6.35KB</code></pre>
 </div>
 </div>
 <p>I then apply this function to five different input sizes using <code>map()</code>. This allows me to examine how the differences in computational efficiency change as the input size increases.</p>
@@ -720,22 +720,22 @@ cookieconsent.run({
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Loop without preallocation</td>
-<td style="text-align: left;">1.55s</td>
+<td style="text-align: left;">1.54s</td>
 <td style="text-align: left;">4.66GB</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Loop with preallocation</td>
-<td style="text-align: left;">1.3ms</td>
+<td style="text-align: left;">1.26ms</td>
 <td style="text-align: left;">195.36KB</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Purrr iteration</td>
-<td style="text-align: left;">19.25ms</td>
+<td style="text-align: left;">19.17ms</td>
 <td style="text-align: left;">195.36KB</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Vectorization</td>
-<td style="text-align: left;">2.6µs</td>
+<td style="text-align: left;">2.62µs</td>
 <td style="text-align: left;">0B</td>
 </tr>
 </tbody>
@@ -1300,8 +1300,8 @@ cookieconsent.run({
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../extra/extra-sample3.html" class="pagination-link" aria-label="Regression Imputation Experiment">
-        <span class="nav-page-text"><span class="chapter-title">Regression Imputation Experiment</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../extra/extra-sample3.html" class="pagination-link" aria-label="Area Distortion in Map Projections">
+        <span class="nav-page-text"><span class="chapter-title">Area Distortion in Map Projections</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
